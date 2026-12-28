@@ -48,6 +48,15 @@ python main.py
 - 安装了 pywebview 时打开桌面窗口（1400×900，Edge WebView2）。
 - 未安装 pywebview 时自动回退浏览器模式：`http://127.0.0.1:5000`。
 
+## 预编译 EXE（免安装 Python）
+
+仓库根目录附带 v1.84 的 Windows 预编译版 `ChemSuite_Pro.exe`（约 102 MB，通过 Git LFS 存储）：
+
+- 网页端：在仓库里打开 `ChemSuite_Pro.exe` → 点 Download。
+- 命令行：先 `git lfs install` 再 `git clone`，exe 会自动落到本地。
+
+SHA256：`dd8a37830ec8030accfdc4d8d9ce1584b21a97e33d25824879f3ac0715c35c7b`
+
 ## 数据与配置
 
 - 设置、日志保存在 `%APPDATA%\ChemSuite_Pro`。
