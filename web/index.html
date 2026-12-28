@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChemSuite Pro</title>
+  <link rel="icon" type="image/png" href="resources/app-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <nav class="top-nav" id="topNav">
+    <div class="nav-whale" aria-hidden="true"></div>
+    <button class="nav-tab active" data-page="home"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>首页</button>
+    <button class="nav-tab" data-page="run"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>一键流水</button>
+    <div class="nav-group" id="navCalcGroup">
+      <button class="nav-tab nav-parent" id="navCalcParent" aria-expanded="false"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M17 15l3 3-3 3"/></svg>计算任务<span class="nav-caret">▾</span></button>
+      <div class="nav-dropdown" id="navCalcDropdown">
+        <button class="nav-tab nav-child" data-page="molgen"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><line x1="7.5" y1="7.5" x2="10" y2="10"/><line x1="16.5" y1="7.5" x2="14" y2="10"/><line x1="7.5" y1="16.5" x2="10" y2="14"/><line x1="16.5" y1="16.5" x2="14" y2="14"/></svg>分子生成（优化基态）</button>
+        <button class="nav-tab nav-child" data-page="s1opt"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg>S1优化</button>
+        <button class="nav-tab nav-child" data-page="socopt"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>SOC计算</button>
+        <button class="nav-tab nav-child" data-page="t1opt"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg>T1优化</button>
+        <button class="nav-tab nav-child" data-page="forceopt"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 7l14 10M19 7L5 17"/><circle cx="12" cy="12" r="3"/></svg>力计算</button>
+        <button class="nav-tab nav-child" data-page="freqopt"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-7 4 14 3-9 2 4h4"/></svg>振动</button>
+      </div>
+    </div>
+    <button class="nav-tab" data-page="gbw"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M17 15l3 3-3 3"/></svg>Multiwfn 分析</button>
+    <button class="nav-tab" data-page="vmd"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 7v10l9 5 9-5V7"/><path d="M12 12v10"/></svg>VMD 可视化</button>
+    <button class="nav-tab" data-page="esp"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M5 6c0-2.2 3.1-4 7-4s7 1.8 7 4-3.1 4-7 4-7-1.8-7-4z"/><path d="M5 12c0 2.2 3.1 4 7 4s7-1.8 7-4"/><path d="M5 18c0 2.2 3.1 4 7 4s7-1.8 7-4"/></svg>静电势分析</button>
+    <button class="nav-tab" data-page="adsorption"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><path d="M9 12h6M12 5v14"/></svg>吸附能计算</button>
+    <button class="nav-tab" data-page="speccalc"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/><circle cx="17" cy="6" r="2"/></svg>光谱计算</button>
+    <button class="nav-tab" data-page="results"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>结果汇总</button>
+    <button class="nav-tab" data-page="settings"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>设置与说明</button>
+  </nav>
+
+  <div class="main-container">
+
+    <!-- HOME -->
+    <div class="page active" id="page-home">
+      <div class="main-scroll">
+        <section class="hero-section">
+          <div class="hero-art"><img src="resources/hero-banner.png" alt=""></div>
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <h1 class="hero-title">ChemSuite Pro</h1>
+            <p class="hero-subtitle">ORCA · Multiwfn · VMD — One Workflow</p>
+            <div class="hero-rule"></div>
+            <p class="hero-desc">从 ORCA 量子化学计算，到 Multiwfn 波函数分析，再到 VMD 三维可视化，一站式完成科研全流程。</p>
+            <div class="hero-chips">
+              <span class="hero-chip">ORCA 计算</span>
+              <span class="hero-chip">Multiwfn 分析</span>
+              <span class="hero-chip">VMD 可视化</span>
+            </div>
+          </div>
+        </section>
+
+        <h2 class="section-heading"><span>工作流程</span><span class="heading-line"></span></h2>
+        <div class="workflow-steps">
+          <div class="step-card" data-page="settings">
+            <div class="step-top"><div class="step-number">1</div><div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div></div>
+            <div class="step-name">配置 ORCA</div>
+            <div class="step-desc">选择 orca.exe，只需一次</div>
+          </div>
+          <div class="step-arrow"><svg width="40" height="16"><line x1="0" y1="8" x2="32" y2="8" stroke="var(--color-primary)" stroke-width="2"/><polygon points="30,3 38,8 30,13" fill="var(--color-primary)"/></svg></div>
+          <div class="step-card" data-page="run">
+            <div class="step-top"><div class="step-number">2</div><div class="step-icon"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 21 12 6 21 6 3"/></svg></div></div>
+            <div class="step-name">一键流水</div>
+            <div class="step-desc" id="pipeHomeStepDesc">六阶段批量计算，进度实时可见</div>
+          </div>
+          <div class="step-arrow"><svg width="40" height="16"><line x1="0" y1="8" x2="32" y2="8" stroke="var(--color-primary)" stroke-width="2"/><polygon points="30,3 38,8 30,13" fill="var(--color-primary)"/></svg></div>
+          <div class="step-card" data-page="gbw">
+            <div class="step-top"><div class="step-number">3</div><div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M17 15l3 3-3 3"/></svg></div></div>
+            <div class="step-name">Multiwfn 分析</div>
+            <div class="step-desc">Molden / FCH / 空穴电子 / NTO 批量分析</div>
+          </div>
+          <div class="step-arrow"><svg width="40" height="16"><line x1="0" y1="8" x2="32" y2="8" stroke="var(--color-primary)" stroke-width="2"/><polygon points="30,3 38,8 30,13" fill="var(--color-primary)"/></svg></div>
+          <div class="step-card" data-page="vmd">
+            <div class="step-top"><div class="step-number">4</div><div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 7v10l9 5 9-5V7"/><path d="M12 12v10"/></svg></div></div>
+            <div class="step-name">VMD 可视化</div>
+            <div class="step-desc">一键打开空穴 / 电子等值面</div>
+          </div>
+          <div class="step-arrow"><svg width="40" height="16"><line x1="0" y1="8" x2="32" y2="8" stroke="var(--color-primary)" stroke-width="2"/><polygon points="30,3 38,8 30,13" fill="var(--color-primary)"/></svg></div>
+          <div class="step-card" data-page="esp">
+            <div class="step-top"><div class="step-number">5</div><div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M5 6c0-2.2 3.1-4 7-4s7 1.8 7 4-3.1 4-7 4-7-1.8-7-4z"/><path d="M5 12c0 2.2 3.1 4 7 4s7-1.8 7-4"/></svg></div></div>
+            <div class="step-name">静电势分析</div>
+            <div class="step-desc">从 FCH 一键生成 ESP 着色图</div>
+          </div>
+          <div class="step-arrow"><svg width="40" height="16"><line x1="0" y1="8" x2="32" y2="8" stroke="var(--color-primary)" stroke-width="2"/><polygon points="30,3 38,8 30,13" fill="var(--color-primary)"/></svg></div>
+          <div class="step-card" data-page="adsorption">
+            <div class="step-top"><div class="step-number">6</div><div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><path d="M9 12h6M12 5v14"/></svg></div></div>
+            <div class="step-name">吸附能计算</div>
+            <div class="step-desc">三体系优化 / 单点 / 吸附能 / 画图</div>
+          </div>
+          <div class="step-arrow"><svg width="40" height="16"><line x1="0" y1="8" x2="32" y2="8" stroke="var(--color-primary)" stroke-width="2"/><polygon points="30,3 38,8 30,13" fill="var(--color-primary)"/></svg></div>
+          <div class="step-card" data-page="results">
+            <div class="step-top"><div class="step-number">7</div><div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div></div>
+            <div class="step-name">结果汇总</div>
+            <div class="step-desc">跨阶段统计，导出 CSV</div>
+          </div>
+        </div>
+
+        <h2 class="section-heading"><span>当前状态</span><span class="heading-line"></span></h2>
+        <div class="status-hero">
+          <div class="status-orbit"><span class="orbit-core" id="homeOrbit"></span></div>
+          <div class="status-main">
+            <div class="status-big" id="homeStateText">空闲</div>
+            <div class="status-sub" id="homeStateSub">等待任务开始...</div>
+          </div>
+          <div class="status-divider"></div>
+          <div class="status-detail">
+            <div class="detail-row"><span class="detail-ico">&#x1F4E1;</span><span class="detail-key">运行状态</span><span class="detail-val"><span id="homeBadge" class="badge badge-idle">空闲</span></span></div>
+            <div class="detail-row"><span class="detail-ico">&#x1F4C4;</span><span class="detail-key">当前输入</span><span class="detail-val" id="homeInp">—</span></div>
+            <div class="detail-row"><span class="detail-ico">&#x23F1;</span><span class="detail-key">已运行</span><span class="detail-val" id="homeElapsed">—</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RUN / CONFIG -->
+    <div class="page tech-page" id="page-run">
+      <div class="split-panel tech-split">
+        <div class="left-panel tech-left">
+          <div class="tech-card">
+            <h2 class="tech-card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5l-6 10a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 8V3"/><path d="M7 15h10"/></svg><span id="pipeModeTitle">一键流水（六阶段）</span></h2>
+            <p class="tech-sub" id="pipeModeSub">优化基态 → S1优化 → SOC计算 → T1优化 → 力计算 → 振动</p>
+            <div class="field">
+              <label class="field-label">计算流程（启动前选好，运行中锁定）</label>
+              <div class="field-row" style="gap:16px;align-items:center;flex-wrap:wrap">
+                <label class="field-label" style="margin:0;white-space:nowrap"><input type="radio" name="pipeMode" id="pipeModeSix" value="six" checked> 六阶段（含振动）</label>
+                <label class="field-label" style="margin:0;white-space:nowrap"><input type="radio" name="pipeMode" id="pipeModeFive" value="five"> 前五阶段（不跑振动）</label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">优化基态根目录（只填这一项）</label>
+              <div class="field-row">
+                <input class="input" id="pipeSourceRoot" placeholder="例如 D:\ORCA_Work\优化基态">
+                <button class="btn" id="btnPipePickSource">浏览</button>
+              </div>
+            </div>
+            <div class="field-row">
+              <input class="input" id="pipeConcurrency" type="number" min="1" max="7" value="7" title="并行分子数 1-7">
+              <label class="field-label" style="white-space:nowrap;align-self:center;margin:0">并行分子数 (1–7)</label>
+            </div>
+            <div class="field-row" style="margin-top:8px">
+              <label class="field-label" style="align-self:center;margin:0"><input type="checkbox" id="pipeResume" checked> 断点续跑（已完成阶段跳过）</label>
+            </div>
+            <div class="field-row style-pill" style="margin-top:12px">
+              <button class="btn" id="btnPipePreview">扫描分子</button>
+              <button class="btn btn-primary" id="btnPipeStart" style="flex:1">▶ 一键开始流水</button>
+            </div>
+            <div class="field-row style-pill" style="margin-top:8px">
+              <button class="btn btn-danger" id="btnPipeStop" disabled>■ 停止流水</button>
+              <button class="btn" id="btnPipeReset">清除进度</button>
+            </div>
+            <div class="field-row style-pill" style="margin-top:8px">
+              <button class="btn" id="btnPipeAudit" style="flex:1">✔ 最终检验并对齐目录</button>
+            </div>
+            <div id="pipePreviewSummary" class="tech-hint">尚未扫描。</div>
+          </div>
+
+          <details class="tech-card tech-details" style="margin-top:10px">
+            <summary id="pipeStageSummary">展开编辑六阶段参数（方法行 / 电荷 / 自旋 / maxcore / nprocs / TDDFT）</summary>
+            <div id="pipeStageEdit"></div>
+            <div style="margin-top:8px">
+              <button class="btn btn-primary" id="btnPipeSaveStages">保存参数为默认</button>
+              <button class="btn" id="btnPipeOpenTarget">打开输出根目录</button>
+            </div>
+          </details>
+        </div>
+
+        <div class="right-panel tech-right">
+          <section class="tech-card monitor-card">
+            <h3 class="tech-card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-7 4 14 3-9 2 3h3"/></svg>一键流水监控</h3>
+            <div class="monitor-main">
+              <div class="ring-wrap">
+                <svg class="progress-ring" viewBox="0 0 120 120">
+                  <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                  <circle class="ring-value" id="pipeRing" cx="60" cy="60" r="52"></circle>
+                </svg>
+                <div class="ring-label"><span id="pipePercent">0%</span><small>总进度</small></div>
+              </div>
+              <div class="monitor-info">
+                <div class="monitor-status-row">
+                  <span id="pipeBadge" class="tech-pill pill-idle">空闲</span>
+                  <span class="tech-pill pill-soft" id="pipeCounts">0 / 0 / 0</span>
+                </div>
+                <div class="monitor-focus">正在计算：<strong id="pipeFocus">—</strong></div>
+                <div class="monitor-stage">当前阶段：<span id="pipeFocusStage">—</span> <span class="tech-pill pill-step" id="pipeStep">第 0 / 6 步</span></div>
+                <div class="monitor-bar"><div class="monitor-bar-fill" id="pipeBar"></div></div>
+                <div class="monitor-eta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>预计剩余时间 <strong id="pipeEta">估算中</strong></div>
+              </div>
+            </div>
+            <div class="stage-timeline" id="pipeTimeline"></div>
+          </section>
+
+          <section class="tech-card log-card">
+            <div class="log-tabs">
+              <button class="log-tab active" data-tab="log" id="tabPipeLogBtn">实时日志</button>
+              <button class="log-tab" data-tab="tasks" id="tabPipeTasksBtn">任务信息</button>
+              <button class="log-tab" data-tab="resources" id="tabPipeResBtn">计算资源</button>
+              <div class="log-tabs-spacer"></div>
+              <label class="tech-switch">自动滚动 <input type="checkbox" id="pipeAutoScroll" checked><span class="switch-track"></span></label>
+              <button class="btn btn-xs" id="btnPipeDownloadLog">下载日志</button>
+              <button class="btn btn-xs" id="btnPipeClearLog">清空</button>
+            </div>
+            <div class="log-pane" id="paneLog">
+              <div class="log-box" id="pipeLog"><span class="log-empty">启动一键流水后这里会实时滚动。</span></div>
+            </div>
+            <div class="log-pane hidden" id="paneTasks">
+              <div class="task-grid" id="pipeTaskGrid"></div>
+            </div>
+            <div class="log-pane hidden" id="paneResources">
+              <div class="res-grid">
+                <div class="res-tile"><div class="res-name">CPU</div><div class="res-val" id="resCpu">—</div><div class="res-sub" id="resCpuSub">—</div></div>
+                <div class="res-tile"><div class="res-name">内存</div><div class="res-val" id="resMem">—</div><div class="res-sub" id="resMemSub">—</div></div>
+                <div class="res-tile"><div class="res-name">GPU</div><div class="res-val" id="resGpu">—</div><div class="res-sub" id="resGpuSub">—</div></div>
+              </div>
+              <div class="res-charts">
+                <div class="res-chart"><div class="res-chart-title">CPU 使用率</div><svg id="chartCpu" viewBox="0 0 300 90" preserveAspectRatio="none"></svg></div>
+                <div class="res-chart"><div class="res-chart-title">内存使用率</div><svg id="chartMem" viewBox="0 0 300 90" preserveAspectRatio="none"></svg></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="tech-card resource-strip">
+            <div class="strip-title">计算资源监控 <span id="resTime">—</span></div>
+            <div class="strip-body">
+              <div class="strip-stat"><span class="strip-ico">◈</span><div><div class="strip-val" id="stripCpu">—</div><div class="strip-label">CPU <span id="stripCpuSub">—</span></div></div></div>
+              <div class="strip-stat"><span class="strip-ico">▦</span><div><div class="strip-val" id="stripMem">—</div><div class="strip-label">内存 <span id="stripMemSub">—</span></div></div></div>
+              <div class="strip-stat"><span class="strip-ico">◎</span><div><div class="strip-val" id="stripGpu">—</div><div class="strip-label">GPU <span id="stripGpuSub">—</span></div></div></div>
+              <div class="strip-mini-chart"><svg id="chartCpuMini" viewBox="0 0 160 50" preserveAspectRatio="none"></svg><div>CPU 使用率</div></div>
+              <div class="strip-mini-chart"><svg id="chartMemMini" viewBox="0 0 160 50" preserveAspectRatio="none"></svg><div>内存使用率</div></div>
+            </div>
+            <div id="pipeSlots" class="pipe-slots"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOLECULE GENERATION -->
+    <div class="page" id="page-molgen">
+      <div class="split-panel">
+        <div class="left-panel">
+          <h2 class="section-heading" style="margin-top:0"><span>分子生成（优化基态）</span></h2>
+          <div class="info-card" id="molgenStatusCard" style="padding:10px;margin-bottom:12px">
+            <span id="molgenStatusText">正在检测分子生成引擎…</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label">ORCA 版本（决定可选清单）</label>
+            <div class="field-row">
+              <select class="input" id="mgVersion" style="flex:1"><option value="__auto__">自动（跟随设置页识别结果）</option><option value="6">ORCA 6.x</option><option value="7">ORCA 7.x</option><option value="unknown">未识别（全集）</option></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">方法行（可直接编辑）</label>
+            <input class="input" id="mgMethodLine" style="width:100%;margin-top:6px" placeholder="! wB97X-D3 def2-TZVPP def2/J def2-TZVPP/C RIJCOSX tightSCF opt noautostart miniprint nopop">
+          </div>
+          <div class="field-row" style="flex-wrap:wrap">
+            <label class="field-label">电荷 <input class="input" id="mgCharge" type="number" value="0" style="width:60px"></label>
+            <label class="field-label">自旋 <input class="input" id="mgMultiplicity" type="number" value="1" style="width:60px"></label>
+            <label class="field-label">Maxcore <input class="input" id="mgMaxcore" type="number" value="2000" style="width:90px"></label>
+            <label class="field-label">nprocs <input class="input" id="mgNprocs" type="number" value="1" style="width:60px"></label>
+            <label class="field-label">并发槽位 <input class="input" id="mgConcurrency" type="number" min="1" max="7" value="1" style="width:55px" title="1-7 个分子同时计算；每个分子仍用上面的 nprocs"></label>
+          </div>
+        </div>
+
+        <div class="right-panel" style="display:block;overflow-y:auto">
+          <div class="field" style="margin-bottom:10px">
+            <label class="field-label">运行模式</label>
+            <div class="field-row" style="flex-wrap:wrap">
+              <label class="field-label"><input type="radio" name="mgMode" value="generate" checked> 生成新分子</label>
+              <label class="field-label"><input type="radio" name="mgMode" value="existing"> 使用已有分子目录（直接算）</label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:4px">
+            <label class="field-label" id="mgRootLabel">输出目录（root\分子名\分子名.inp）</label>
+            <div class="field-row">
+              <input class="input" id="mgRoot" style="flex:1" placeholder="选择分子根目录">
+              <button class="btn" id="btnMgPickRoot">浏览</button>
+            </div>
+          </div>
+
+          <div id="mgGenerateBlock">
+            <h3 class="section-heading" style="font-size:13px;margin-top:12px"><span>生成约束</span></h3>
+            <div class="field">
+              <label class="field-label">元素种类（可多选）</label>
+              <div id="mgElements" class="mg-checks"></div>
+            </div>
+            <div class="field-row" style="flex-wrap:wrap">
+              <label class="field-label">原子数 <input class="input" id="mgAtomMin" type="number" value="6" style="width:60px"> – <input class="input" id="mgAtomMax" type="number" value="12" style="width:60px"></label>
+              <label class="field-label">苯环数 <input class="input" id="mgRingMin" type="number" value="0" style="width:55px"> – <input class="input" id="mgRingMax" type="number" value="1" style="width:55px"></label>
+            </div>
+            <div class="field-row" style="flex-wrap:wrap;margin-top:8px">
+              <label class="field-label">生成数量 <input class="input" id="mgCount" type="number" value="10" style="width:65px"></label>
+              <label class="field-label">随机种子 <input class="input" id="mgSeed" type="number" value="42" style="width:80px"></label>
+            </div>
+            <div class="field-row" style="flex-wrap:wrap;margin-top:8px">
+              <button class="btn" id="btnMgScan">扫描已有分子</button>
+              <label class="field-label"><input type="checkbox" id="mgScanExisting" checked> 生成时自动去重</label>
+              <label class="field-label"><input type="checkbox" id="mgOverwrite"> 覆盖已存在文件</label>
+            </div>
+            <button class="btn btn-primary btn-block" id="btnMgGenerate" style="margin-top:12px">生成分子与 .inp</button>
+            <div id="mgGenStatus" style="margin-top:8px"></div>
+          </div>
+
+          <div class="field-row" style="flex-wrap:wrap;margin-top:10px">
+            <button class="btn" id="btnMgPrecheck">预检（已完成 / 待算 / 不可算）</button>
+          </div>
+          <div id="mgScanSummary" style="margin-top:8px;color:var(--color-text-muted)">尚未预检目录。</div>
+
+          <h3 class="section-heading" style="font-size:13px;margin-top:16px"><span>批量运行并清理失败</span></h3>
+          <div class="field-row" style="flex-wrap:wrap">
+            <button class="btn btn-primary" id="btnMgRunCleanup">运行全部并清理失败</button>
+            <button class="btn" id="btnMgStopCleanup">停止</button>
+          </div>
+          <div id="mgCleanupSummary" style="margin-top:8px;color:var(--color-text-muted)">按并发槽位运行该目录下所有含 .inp 的分子；失败的分子文件夹移入回收站，不影响其他槽位。</div>
+          <div id="mgCleanupLog" style="margin-top:8px;max-height:160px;overflow:auto;font-family:monospace;font-size:11px;line-height:1.5;background:var(--color-bg-input);border:1px solid var(--color-border);border-radius:6px;padding:6px 8px">暂无运行记录。</div>
+        
+
+        <details class="info-card" style="flex-shrink:0" open>
+          <summary>生成结果 · 加入六阶段一键流水</summary>
+          <div class="field-row" style="margin-top:10px;flex-wrap:wrap">
+            <button class="btn" id="btnMgRefreshLast">刷新结果</button>
+            <button class="btn btn-primary" id="btnMgAddPipeline">加入一键流水（跳转后确认启动）</button>
+            <button class="btn" id="btnMgOpenRoot">打开输出目录</button>
+          </div>
+          <div class="table-wrap" style="margin-top:10px;max-height:320px">
+            <table>
+              <thead><tr><th>分子名</th><th>分子式</th><th>SMILES</th><th>原子数</th><th>苯环</th><th>.inp 路径</th></tr></thead>
+              <tbody id="mgResultBody"><tr><td colspan="6" style="color:var(--color-text-muted)">生成后显示结果</td></tr></tbody>
+            </table>
+          </div>
+          <div id="mgProblems" style="margin-top:8px;color:var(--color-text-warning,#d99)"></div>
+        </details>
+        <details class="info-card">
+          <summary>清单校准（可编辑 JSON）</summary>
+          <textarea class="input" id="mgPresetJson" style="width:100%;min-height:220px;font-family:monospace;font-size:11px" spellcheck="false"></textarea>
+          <div class="field-row" style="margin-top:8px">
+            <button class="btn" id="btnMgLoadPresets">载入清单</button>
+            <button class="btn btn-primary" id="btnMgSavePresets">保存清单</button>
+          </div>
+          <p style="margin-top:8px;color:var(--color-text-muted)">清单按 ORCA 版本（6.x / 7.x）分别保存为数据目录的 <span class="kbd">method_presets.json</span>。GPU 关键词不自动写入，待官方手册核实后自行添加。</p>
+        </details>
+      
+      </div>
+      </div>
+
+      
+    </div>
+
+    <!-- S1 OPTIMISATION -->
+    <div class="page" id="page-s1opt">
+      <div class="split-panel">
+        <div class="left-panel">
+          <h2 class="section-heading" style="margin-top:0"><span>S1优化</span></h2>
+          <div class="info-card" style="padding:10px;margin-bottom:12px">
+            <span id="s1StatusText">从优化基态的 .xyz 坐标批量生成 S1 优化 .inp</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label">ORCA 版本（决定预设清单）</label>
+            <select class="input" id="s1Version"><option value="__auto__">自动（跟随设置页识别结果）</option><option value="6">ORCA 6.x</option><option value="7">ORCA 7.x</option><option value="unknown">未识别（全集）</option></select>
+          </div>
+          <div class="field">
+            <label class="field-label">方法行（预设下拉 + 可直接编辑）</label>
+            <input class="input" id="s1MethodLine" style="width:100%;margin-top:6px" value="! wB97X-D3 def2-TZVPP def2/J def2-TZVPP/C RIJCOSX Opt TightSCF">
+          </div>
+          <div class="field-row" style="flex-wrap:wrap">
+            <label class="field-label">Maxcore <input class="input" id="s1Maxcore" type="number" value="3000" style="width:85px"></label>
+            <label class="field-label">nprocs <input class="input" id="s1Nprocs" type="number" value="16" style="width:65px"></label>
+            <label class="field-label">并发槽位 <input class="input" id="s1Concurrency" type="number" min="1" max="7" value="1" style="width:55px" title="1-7 个分子同时计算；每个分子仍用上面的 nprocs"></label>
+            <label class="field-label">电荷 <input class="input" id="s1Charge" type="number" value="0" style="width:60px"></label>
+            <label class="field-label">自旋 <input class="input" id="s1Multiplicity" type="number" value="1" style="width:60px"></label>
+          </div>
+          <h3 class="section-heading" style="font-size:13px;margin-top:14px"><span>TDDFT 选项</span></h3>
+          <div class="field-row" style="flex-wrap:wrap">
+            <label class="field-label">nroots <input class="input" id="s1Nroots" type="number" value="5" style="width:65px"></label>
+            <label class="field-label">iroot <input class="input" id="s1Iroot" type="number" value="1" style="width:65px"></label>
+            <label class="field-label">irootmult <input class="input" id="s1Irootmult" value="singlet" style="width:105px"></label>
+          </div>
+          <p style="margin-top:10px;color:var(--color-text-muted)">方法行默认照抄 C9H9BNO2.inp；%tddft 块固定写出，不加 %moinp。后续 ORCA 7 GPU 关键词请自行加到方法行。</p>
+        </div>
+
+        <div class="right-panel" style="display:block;overflow-y:auto">
+          <h3 class="section-heading" style="font-size:13px;margin-top:0"><span>路径与批量输出</span></h3>
+          <div class="field">
+            <label class="field-label">优化基态根目录（含各分子子文件夹）</label>
+            <div class="field-row">
+              <input class="input" id="s1SourceRoot" style="flex:1" value="D:\ORCA_Work\优化基态" placeholder="选择优化基态根目录">
+              <button class="btn" id="btnS1PickSource">浏览</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">S1优化 输出根目录</label>
+            <div class="field-row">
+              <input class="input" id="s1TargetRoot" style="flex:1" value="D:\ORCA_Work\S1优化" placeholder="选择 S1优化 输出根目录">
+              <button class="btn" id="btnS1PickTarget">浏览</button>
+            </div>
+          </div>
+          <div class="field-row" style="flex-wrap:wrap">
+            <button class="btn" id="btnS1Preview">扫描可用分子</button>
+            <button class="btn btn-primary" id="btnS1Generate">批量生成 S1优化 .inp</button>
+          </div>
+          <div id="s1PreviewSummary" style="margin-top:8px;color:var(--color-text-muted)">尚未扫描目录。</div>
+          <div id="s1GenStatus" style="margin-top:8px"></div>
+          <p style="margin-top:10px;color:var(--color-text-muted)">输出结构：S1优化\分子名\分子名.inp；坐标来自该分子文件夹内第一个 .xyz；同名 .inp 直接覆盖。</p>
+
+          <h3 class="section-heading" style="font-size:13px;margin-top:16px"><span>批量运行并清理失败</span></h3>
+          <div class="field-row" style="flex-wrap:wrap">
+            <button class="btn btn-primary" id="btnS1RunCleanup">运行全部并清理失败</button>
+            <button class="btn" id="btnS1StopCleanup">停止</button>
+          </div>
+          <div id="s1CleanupSummary" style="margin-top:8px;color:var(--color-text-muted)">按并发槽位运行该目录下所有含 .inp 的分子；失败的分子文件夹移入回收站，不影响其他槽位。</div>
+          <div id="s1CleanupLog" style="margin-top:8px;max-height:160px;overflow:auto;font-family:monospace;font-size:11px;line-height:1.5;background:var(--color-bg-input);border:1px solid var(--color-border);border-radius:6px;padding:6px 8px">暂无运行记录。</div>
+        
+
+        <details class="info-card" style="flex-shrink:0" open>
+          <summary>生成结果</summary>
+          <div class="field-row" style="margin-top:10px;flex-wrap:wrap">
+            <button class="btn" id="btnS1RefreshLast">刷新结果</button>
+            <button class="btn" id="btnS1OpenTarget">打开输出目录</button>
+          </div>
+          <div class="table-wrap" style="margin-top:10px;max-height:320px">
+            <table>
+              <thead><tr><th>分子名</th><th>原子数</th><th>来源 .xyz</th><th>S1 .inp 路径</th></tr></thead>
+              <tbody id="s1ResultBody"><tr><td colspan="4" style="color:var(--color-text-muted)">生成后显示结果</td></tr></tbody>
+            </table>
+          </div>
+          <div id="s1Skipped" style="margin-top:8px;color:var(--color-text-warning,#d99)"></div>
+        </details>
+      
+      </div>
+      </div>
+
+      
+    </div>
+
+    <!-- SOC SINGLE POINT -->
+    <div class="page" id="page-socopt">
+      <div class="split-panel">
+        <div class="left-panel">
+          <h2 class="section-heading" style="margin-top:0"><span>SOC计算</span></h2>
+          <div class="info-card" style="padding:10px;margin-bottom:12px">
+            <span id="socStatusText">从 S1优化 的 .xyz 坐标批量生成 SOC 单点 .inp</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label">ORCA 版本（决定预设清单）</label>
+            <select class="input" id="socVersion"><option value="__auto__">自动（跟随设置页识别结果）</option><option value="6">ORCA 6.x</option><option value="7">ORCA 7.x</option><option value="unknown">未识别（全集）</option></select>
+          </div>
+          <div class="field">
+            <label class="field-label">方法行（预设下拉 + 可直接编辑）</label>
+            <input class="input" id="socMethodLine" style="width:100%;margin-top:6px" value="! PBE0 def2-TZVP def2/J def2-TZVP/C RIJCOSX tightSCF noautostart miniprint nopop">
+          </div>
+          <div class="field-row" style="flex-wrap:wrap">
+            <label class="field-label">Maxcore <input class="input" id="socMaxcore" type="number" value="3000" style="width:85px"></label>
+            <label class="field-label">nprocs <input class="input" id="socNprocs" type="number" value="16" style="width:65px"></label>
+            <label class="field-label">并发槽位 <input class="input" id="socConcurrency" type="number" min="1" max="7" value="1" style="width:55px" title="1-7 个分子同时计算；每个分子仍用上面的 nprocs"></label>
+            <label class="field-label">电荷 <input class="input" id="socCharge" type="number" value="0" style="width:60px"></label>
+            <label class="field-label">自旋 <input class="input" id="socMultiplicity" type="number" value="1" style="width:60px"></label>
+          </div>
+          <h3 class="section-heading" style="font-size:13px;margin-top:14px"><span>TDDFT / SOC 选项</span></h3>
+          <div class="field-row" style="flex-wrap:wrap">
+            <label class="field-label">nroots <input class="input" id="socNroots" type="number" value="5" style="width:65px"></label>
+            <label class="field-label">dosoc <select class="input" id="socDosoc" style="width:75px"><option value="true" selected>true</option><option value="false">false</option></select></label>
+            <label class="field-label">TDA <select class="input" id="socTDA" style="width:75px"><option value="true">true</option><option value="false" selected>false</option></select></label>
+            <label class="field-label">printlevel <input class="input" id="socPrintlevel" type="number" value="3" style="width:65px"></label>
+          </div>
+          <p style="margin-top:10px;color:var(--color-text-muted)">方法行默认照抄 SOC 模板 C9H9BNO2.inp；单点计算，不加 Opt、不加 %moinp。%tddft 块固定写出四项，不含 iroot/irootmult。</p>
+        </div>
+
+        <div class="right-panel" style="display:block;overflow-y:auto">
+          <h3 class="section-heading" style="font-size:13px;margin-top:0"><span>路径与批量输出</span></h3>
+          <div class="field">
+            <label class="field-label">S1优化 根目录（含各分子子文件夹）</label>
+            <div class="field-row">
+              <input class="input" id="socSourceRoot" style="flex:1" value="D:\ORCA_Work\S1优化" placeholder="选择 S1优化 根目录">
+              <button class="btn" id="btnSocPickSource">浏览</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">SOC计算 输出根目录</label>
+            <div class="field-row">
+              <input class="input" id="socTargetRoot" style="flex:1" value="D:\ORCA_Work\SOC计算" placeholder="选择 SOC计算 输出根目录">
+              <button class="btn" id="btnSocPickTarget">浏览</button>
+            </div>
+          </div>
+          <div class="field-row" style="flex-wrap:wrap">
+            <button class="btn" id="btnSocPreview">扫描可用分子</button>
+            <button class="btn btn-primary" id="btnSocGenerate">批量生成 SOC计算 .inp</button>
+          </div>
+          <div id="socPreviewSummary" style="margin-top:8px;color:var(--color-text-muted)">尚未扫描目录。</div>
+          <div id="socGenStatus" style="margin-top:8px"></div>
+          <p style="margin-top:10px;color:var(--color-text-muted)">输出结构：SOC计算\分子名\分子名.inp；坐标来自该分子文件夹内第一个 .xyz；同名 .inp 直接覆盖。</p>
+
+          <h3 class="section-heading" style="font-size:13px;margin-top:16px"><span>批量运行并清理失败</span></h3>
+          <div class="field-row" style="flex-wrap:wrap">
+            <button class="btn btn-primary" id="btnSocRunCleanup">运行全部并清理失败</button>
+            <button class="btn" id="btnSocStopCleanup">停止</button>
+          </div>
+          <div id="socCleanupSummary" style="margin-top:8px;color:var(--color-text-muted)">按并发槽位运行该目录下所有含 .inp 的分子；失败的分子文件夹移入回收站，不影响其他槽位。S1优化 源目录不受影响。</div>
+          <div id="socCleanupLog" style="margin-top:8px;max-height:160px;overflow:auto;font-family:monospace;font-size:11px;line-height:1.5;background:var(--color-bg-input);border:1px solid var(--color-border);border-radius:6px;padding:6px 8px">暂无运行记录。</div>
+        
+
+        <details class="info-card" style="flex-shrink:0" open>
+          <summary>生成结果</summary>
+          <div class="field-row" style="margin-top:10px;flex-wrap:wrap">
+            <button class="btn" id="btnSocRefreshLast">刷新结果</button>
+            <button class="btn" id="btnSocOpenTarget">打开输出目录</button>
+          </div>
+          <div class="table-wrap" style="margin-top:10px;max-height:320px">
+            <table>
+              <thead><tr><th>分子名</th><th>原子数</th><th>来源 .xyz</th><th>SOC .inp 路径</th></tr></thead>
+              <tbody id="socResultBody"><tr><td colspan="4" style="color:var(--color-text-muted)">生成后显示结果</td></tr></tbody>
+            </table>
+          </div>
+          <div id="socSkipped" style="margin-top:8px;color:var(--color-text-warning,#d99)"></div>
+        </details>
+      
+      </div>
+      </div>
+
+      
+    </div>
+
+    <!-- T1 OPTIMISATION -->
+    <div class="page" id="page-t1opt">
+      <div class="split-panel">
+        <div class="left-panel">
+          <h2 class="section-heading" style="margin-top:0"><span>T1优化</span></h2>
+          <div class="info-card" style="padding:10px;margin-bottom:12px">
+            <span id="t1StatusText">从 S1优化 的 .xyz 坐标批量生成 T1 优化 .inp</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label">ORCA 版本（决定预设清单）</label>
+            <select class="input" id="t1Version"><option value="__auto__">自动（跟随设置页识别结果）</option><option value="6">ORCA 6.x</option><option value="7">ORCA 7.x</option><option value="unknown">未识别（全集）</option></select>
+          </div>
+          <div class="field">
+            <label class="field-label">方法行（预设下拉 + 可直接编辑）</label>
+            <input class="input" id="t1MethodLine" style="width:100%;margin-top:6px" value="! wB97X-D3 def2-TZVPP def2/J def2-TZVPP/C RIJCOSX Opt TightSCF">
+          </div>
+          <div class="field-row" style="flex-wrap:wrap">
+            <label class="field-label">Maxcore <input class="input" id="t1Maxcore" type="number" value="3000" style="width:85px"></label>
+            <label class="field-label">nprocs <input class="input" id="t1Nprocs" type="number" value="16" style="width:65px"></label>
+            <label class="field-label">并发槽位 <input class="input" id="t1Concurrency" type="number" min="1" max="7" value="1" style="width:55px" title="1-7 个分子同时计算；每个分子仍用上面的 nprocs"></label>
+            <label class="field-label">电荷 <input class="input" id="t1Charge" type="number" value="0" style="width:60px"></label>
+            <label class="field-label">自旋 <input class="input" id="t1Multiplicity" type="number" value="1" style="width:60px"></label>
+          </div>
+          <h3 class="section-heading" style="font-size:13px;margin-top:14px"><span>TDDFT 选项</span></h3>
+          <div class="field-row" style="flex-wrap:wrap">
+            <label class="field-label">nroots <input class="input" id="t1Nroots" type="number" value="5" style="width:65px"></label>
+            <label class="field-label">iroot <input class="input" id="t1Iroot" type="number" value="1" style="width:65px"></label>
+            <label class="field-label">irootmult <input class="input" id="t1Irootmult" value="triplet" style="width:105px"></label>
+          </div>
+          <p style="margin-top:10px;color:var(--color-text-muted)">T1 为三重态几何优化（含 Opt）；iroot 与 irootmult 两行的 # 注释按模板固定照抄，改参数时注释文字不跟着变（不影响计算）。不加 %moinp。</p>
+        </div>
+
+        <div class="right-panel" style="display:block;overflow-y:auto">
+          <h3 class="section-heading" style="font-size:13px;margin-top:0"><span>路径与批量输出</span></h3>
+          <div class="field">
+            <label class="field-label">S1优化 根目录（含各分子子文件夹）</label>
+            <div class="field-row">
+              <input class="input" id="t1SourceRoot" style="flex:1" value="D:\ORCA_Work\S1优化" placeholder="选择 S1优化 根目录">
+              <button class="btn" id="btnT1PickSource">浏览</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">T1优化 输出根目录</label>
+            <div class="field-row">
+              <input class="input" id="t1TargetRoot" style="flex:1" value="D:\ORCA_Work\T1优化" placeholder="选择 T1优化 输出根目录">
+              <button class="btn" id="btnT1PickTarget">浏览</button>
+            </div>
+          </div>
+          <div class="field-row" style="flex-wrap:wrap">
+            <button class="btn" id="btnT1Preview">扫描可用分子</button>
+            <button class="btn btn-primary" id="btnT1Generate">批量生成 T1优化 .inp</button>
+          </div>
+          <div id="t1PreviewSummary" style="margin-top:8px;color:var(--color-text-muted)">尚未扫描目录。</div>
+          <div id="t1GenStatus" style="margin-top:8px"></div>
+          <p style="margin-top:10px;color:var(--color-text-muted)">输出结构：T1优化\分子名\分子名.inp；坐标来自该分子文件夹内第一个 .xyz；同名 .inp 直接覆盖。</p>
+
+          <h3 class="section-heading" style="font-size:13px;margin-top:16px"><span>批量运行并清理失败</span></h3>
+          <div class="field-row" style="flex-wrap:wrap">
+            <button class="btn btn-primary" id="btnT1RunCleanup">运行全部并清理失败</button>
+            <button class="btn" id="btnT1StopCleanup">停止</button>
+          </div>
+          <div id="t1CleanupSummary" style="margin-top:8px;color:var(--color-text-muted)">按并发槽位运行该目录下所有含 .inp 的分子；失败的分子文件夹移入回收站，不影响其他槽位。S1优化 源目录不受影响。</div>
+          <div id="t1CleanupLog" style="margin-top:8px;max-height:160px;overflow:auto;font-family:monospace;font-size:11px;line-height:1.5;background:var(--color-bg-input);border:1px solid var(--color-border);border-radius:6px;padding:6px 8px">暂无运行记录。</div>
+        
+
+        <details class="info-card" style="flex-shrink:0" open>
+          <summary>生成结果</summary>
+          <div class="field-row" style="margin-top:10px;flex-wrap:wrap">
+            <button class="btn" id="btnT1RefreshLast">刷新结果</button>
+            <button class="btn" id="btnT1OpenTarget">打开输出目录</button>
+          </div>
+          <div class="table-wrap" style="margin-top:10px;max-height:320px">
+            <table>
+              <thead><tr><th>分子名</th><th>原子数</th><th>来源 .xyz</th><th>T1 .inp 路径</th></tr></thead>
+              <tbody id="t1ResultBody"><tr><td colspan="4" style="color:var(--color-text-muted)">生成后显示结果</td></tr></tbody>
+            </table>
+          </div>
+          <div id="t1Skipped" style="margin-top:8px;color:var(--color-text-warning,#d99)"></div>
+        </details>
+      
+      </div>
+      </div>
+
+      
+    </div>
+
+    <!-- FORCE / ENGRAD -->
+    <div class="page" id="page-forceopt">
+      <div class="split-panel">
+        <div class="left-panel">
+          <h2 class="section-heading" style="margin-top:0"><span>力计算</span></h2>
+          <div class="info-card" style="padding:10px;margin-bottom:12px">
+            <span id="forceStatusText">从优化基态的 .xyz 坐标批量生成力计算（EnGrad）.inp</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label">ORCA 版本（决定预设清单）</label>
+            <select class="input" id="forceVersion"><option value="__auto__">自动（跟随设置页识别结果）</option><option value="6">ORCA 6.x</option><option value="7">ORCA 7.x</option><option value="unknown">未识别（全集）</option></select>
+          </div>
+          <div class="field">
+            <label class="field-label">方法行（预设下拉 + 可直接编辑）</label>
+            <input class="input" id="forceMethodLine" style="width:100%;margin-top:6px" value="! wB97X-D3 def2-TZVPP def2/J def2-TZVPP/C RIJCOSX tightSCF EnGrad noautostart miniprint nopop">
+          </div>
+          <div class="field-row" style="flex-wrap:wrap">
+            <label class="field-label">Maxcore <input class="input" id="forceMaxcore" type="number" value="3000" style="width:85px"></label>
+            <label class="field-label">nprocs <input class="input" id="forceNprocs" type="number" value="8" style="width:65px"></label>
+            <label class="field-label">并发槽位 <input class="input" id="forceConcurrency" type="number" min="1" max="7" value="1" style="width:55px" title="1-7 个分子同时计算；每个分子仍用上面的 nprocs"></label>
+            <label class="field-label">电荷 <input class="input" id="forceCharge" type="number" value="0" style="width:60px"></label>
+            <label class="field-label">自旋 <input class="input" id="forceMultiplicity" type="number" value="1" style="width:60px"></label>
+          </div>
+          <p style="margin-top:10px;color:var(--color-text-muted)">力计算为单点梯度（EnGrad）：方法行含 EnGrad、无 Opt；模板无 %tddft 块，因此不写该块、也不加 %moinp。%pal 按模板保留两行写法，运行前改 nprocs 后仍保持两行。</p>
+        </div>
+
+        <div class="right-panel" style="display:block;overflow-y:auto">
+          <h3 class="section-heading" style="font-size:13px;margin-top:0"><span>路径与批量输出</span></h3>
+          <div class="field">
+            <label class="field-label">优化基态根目录（含各分子子文件夹）</label>
+            <div class="field-row">
+              <input class="input" id="forceSourceRoot" style="flex:1" value="D:\ORCA_Work\优化基态" placeholder="选择优化基态根目录">
+              <button class="btn" id="btnForcePickSource">浏览</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">力计算 输出根目录</label>
+            <div class="field-row">
+              <input class="input" id="forceTargetRoot" style="flex:1" value="D:\ORCA_Work\力计算" placeholder="选择 力计算 输出根目录">
+              <button class="btn" id="btnForcePickTarget">浏览</button>
+            </div>
+          </div>
+          <div class="field-row" style="flex-wrap:wrap">
+            <button class="btn" id="btnForcePreview">扫描可用分子</button>
+            <button class="btn btn-primary" id="btnForceGenerate">批量生成 力计算 .inp</button>
+          </div>
+          <div id="forcePreviewSummary" style="margin-top:8px;color:var(--color-text-muted)">尚未扫描目录。</div>
+          <div id="forceGenStatus" style="margin-top:8px"></div>
+          <p style="margin-top:10px;color:var(--color-text-muted)">输出结构：力计算\分子名\分子名.inp；坐标来自该分子文件夹内第一个 .xyz；同名 .inp 直接覆盖。</p>
+
+          <h3 class="section-heading" style="font-size:13px;margin-top:16px"><span>批量运行并清理失败</span></h3>
+          <div class="field-row" style="flex-wrap:wrap">
+            <button class="btn btn-primary" id="btnForceRunCleanup">运行全部并清理失败</button>
+            <button class="btn" id="btnForceStopCleanup">停止</button>
+          </div>
+          <div id="forceCleanupSummary" style="margin-top:8px;color:var(--color-text-muted)">按并发槽位运行该目录下所有含 .inp 的分子；失败的分子文件夹移入回收站，不影响其他槽位。优化基态 源目录不受影响。</div>
+          <div id="forceCleanupLog" style="margin-top:8px;max-height:160px;overflow:auto;font-family:monospace;font-size:11px;line-height:1.5;background:var(--color-bg-input);border:1px solid var(--color-border);border-radius:6px;padding:6px 8px">暂无运行记录。</div>
+        
+
+        <details class="info-card" style="flex-shrink:0" open>
+          <summary>生成结果</summary>
+          <div class="field-row" style="margin-top:10px;flex-wrap:wrap">
+            <button class="btn" id="btnForceRefreshLast">刷新结果</button>
+            <button class="btn" id="btnForceOpenTarget">打开输出目录</button>
+          </div>
+          <div class="table-wrap" style="margin-top:10px;max-height:320px">
+            <table>
+              <thead><tr><th>分子名</th><th>原子数</th><th>来源 .xyz</th><th>力计算 .inp 路径</th></tr></thead>
+              <tbody id="forceResultBody"><tr><td colspan="4" style="color:var(--color-text-muted)">生成后显示结果</td></tr></tbody>
+            </table>
+          </div>
+          <div id="forceSkipped" style="margin-top:8px;color:var(--color-text-warning,#d99)"></div>
+        </details>
+      
+      </div>
+      </div>
+
+      
+    </div>
+
+    <!-- FREQUENCY (VIBRATIONAL) -->
+    <div class="page" id="page-freqopt">
+      <div class="split-panel">
+        <div class="left-panel">
+          <h2 class="section-heading" style="margin-top:0"><span>振动</span></h2>
+          <div class="info-card" style="padding:10px;margin-bottom:12px">
+            <span id="freqStatusText">从优化基态的 .xyz 坐标批量生成振动（freq）.inp</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label">ORCA 版本（决定预设清单）</label>
+            <select class="input" id="freqVersion"><option value="__auto__">自动（跟随设置页识别结果）</option><option value="6">ORCA 6.x</option><option value="7">ORCA 7.x</option><option value="unknown">未识别（全集）</option></select>
+          </div>
+          <div class="field">
+            <label class="field-label">方法行（预设下拉 + 可直接编辑）</label>
+            <input class="input" id="freqMethodLine" style="width:100%;margin-top:6px" value="! wB97X-D3 def2-TZVPP def2/J def2-TZVPP/C RIJCOSX tightSCF freq noautostart miniprint nopop">
+          </div>
+          <div class="field-row" style="flex-wrap:wrap">
+            <label class="field-label">Maxcore <input class="input" id="freqMaxcore" type="number" value="6000" style="width:85px" title="v1.69: 解析频率吃内存，内存不足 ORCA 会自动分批变慢；新电脑 64GB 建议 6000"></label>
+            <label class="field-label">nprocs <input class="input" id="freqNprocs" type="number" value="12" style="width:65px"></label>
+            <label class="field-label">并发槽位 <input class="input" id="freqConcurrency" type="number" min="1" max="7" value="1" style="width:55px" title="1-7 个分子同时计算；每个分子仍用上面的 nprocs"></label>
+            <label class="field-label">电荷 <input class="input" id="freqCharge" type="number" value="0" style="width:60px"></label>
+            <label class="field-label">自旋 <input class="input" id="freqMultiplicity" type="number" value="1" style="width:60px"></label>
+          </div>
+          <div id="freqMemBudget" style="margin-top:6px;font-size:11px;color:var(--color-text-muted)">内存预算：Maxcore × nprocs × 槽位 ≈ —（新电脑 64 GB，留些余量）</div>
+          <p style="margin-top:10px;color:var(--color-text-muted)">v1.73：六阶段方法行已统一还原为 <b>ORCA 5.0.3 写法</b>（纯 RIJCOSX，无 COSX26；振动用 def2/J + def2-TZVPP/C + RIJCOSX）。因新电脑 ORCA 7 并行（MPI）无法启动，已退回与 5.0.3 一致的设置。请在设置页把 ORCA 路径指向 5.0.3 的 orca.exe。方法行含 freq、无 Opt；%pal 按模板保留两行写法。</p>
+        </div>
+
+        <div class="right-panel" style="display:block;overflow-y:auto">
+          <h3 class="section-heading" style="font-size:13px;margin-top:0"><span>路径与批量输出</span></h3>
+          <div class="field">
+            <label class="field-label">优化基态根目录（含各分子子文件夹）</label>
+            <div class="field-row">
+              <input class="input" id="freqSourceRoot" style="flex:1" value="D:\ORCA_Work\优化基态" placeholder="选择优化基态根目录">
+              <button class="btn" id="btnFreqPickSource">浏览</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">振动 输出根目录</label>
+            <div class="field-row">
+              <input class="input" id="freqTargetRoot" style="flex:1" value="D:\ORCA_Work\振动" placeholder="选择 振动 输出根目录">
+              <button class="btn" id="btnFreqPickTarget">浏览</button>
+            </div>
+          </div>
+          <div class="field-row" style="flex-wrap:wrap">
+            <button class="btn" id="btnFreqPreview">扫描可用分子</button>
+            <button class="btn btn-primary" id="btnFreqGenerate">批量生成 振动 .inp</button>
+          </div>
+          <div id="freqPreviewSummary" style="margin-top:8px;color:var(--color-text-muted)">尚未扫描目录。</div>
+          <div id="freqGenStatus" style="margin-top:8px"></div>
+          <p style="margin-top:10px;color:var(--color-text-muted)">输出结构：振动\分子名\分子名.inp；坐标来自该分子文件夹内第一个 .xyz；同名 .inp 直接覆盖。</p>
+
+          <h3 class="section-heading" style="font-size:13px;margin-top:16px"><span>批量运行并清理失败</span></h3>
+          <div class="field-row" style="flex-wrap:wrap">
+            <button class="btn btn-primary" id="btnFreqRunCleanup">运行全部并清理失败</button>
+            <button class="btn" id="btnFreqStopCleanup">停止</button>
+          </div>
+          <div id="freqCleanupSummary" style="margin-top:8px;color:var(--color-text-muted)">按并发槽位运行该目录下所有含 .inp 的分子；失败的分子文件夹移入回收站，不影响其他槽位。优化基态 源目录不受影响。</div>
+          <div id="freqCleanupLog" style="margin-top:8px;max-height:160px;overflow:auto;font-family:monospace;font-size:11px;line-height:1.5;background:var(--color-bg-input);border:1px solid var(--color-border);border-radius:6px;padding:6px 8px">暂无运行记录。</div>
+        
+
+        <details class="info-card" style="flex-shrink:0" open>
+          <summary>生成结果</summary>
+          <div class="field-row" style="margin-top:10px;flex-wrap:wrap">
+            <button class="btn" id="btnFreqRefreshLast">刷新结果</button>
+            <button class="btn" id="btnFreqOpenTarget">打开输出目录</button>
+          </div>
+          <div class="table-wrap" style="margin-top:10px;max-height:320px">
+            <table>
+              <thead><tr><th>分子名</th><th>原子数</th><th>来源 .xyz</th><th>振动 .inp 路径</th></tr></thead>
+              <tbody id="freqResultBody"><tr><td colspan="4" style="color:var(--color-text-muted)">生成后显示结果</td></tr></tbody>
+            </table>
+          </div>
+          <div id="freqSkipped" style="margin-top:8px;color:var(--color-text-warning,#d99)"></div>
+        </details>
+      
+      </div>
+      </div>
+
+      
+    </div>
+
+    <!-- GBW -> MOLDEN (v1.39) -->
+    <div class="page" id="page-gbw">
+      <div class="split-panel">
+        <div class="left-panel">
+          <h2 class="section-heading" style="margin-top:0"><span>Multiwfn 分析</span></h2>
+          <div class="info-card" style="padding:12px;margin-bottom:12px">
+            <p style="margin:0">把<b>优化基态、S1优化、T1优化</b>三个阶段下每个分子的 <span class="kbd">.gbw</span> 批量转成 Molden 文件，供 Multiwfn 等软件读取。转换由 ORCA 自带的 <span class="kbd">orca_2mkl.exe</span> 完成，<b>不需要安装或打开 Multiwfn</b>。</p>
+          </div>
+          <div class="info-card" style="padding:12px;margin-bottom:12px">
+            <h3 class="section-heading" style="font-size:13px;margin-top:0"><span>转换器状态</span></h3>
+            <div id="gbwConverterStatus" style="color:var(--color-text-muted)">正在检测…</div>
+          </div>
+          <div class="info-card" style="padding:12px">
+            <h3 class="section-heading" style="font-size:13px;margin-top:0"><span>输出结构</span></h3>
+            <p style="margin:0;font-size:12px;line-height:1.7">
+              &lt;Molden根目录&gt;\&lt;阶段&gt;\&lt;分子名&gt;\&lt;分子名&gt;.molden.input<br>
+              阶段 = <span class="kbd">优化基态</span> / <span class="kbd">S1优化</span> / <span class="kbd">T1优化</span>，与源目录一一对应。<br>
+              命令：<span class="kbd">orca_2mkl &lt;分子名&gt; -molden</span>（在 gbw 所在目录执行）<br>
+              ORCA 6+ 导出文件含 <span class="kbd">[Pseudo]</span>，Multiwfn 可直接识别，无需改后缀。<br>
+              已存在的 Molden 文件默认跳过，可勾选覆盖。
+            </p>
+          </div>
+        </div>
+
+        <div class="right-panel" style="display:block;overflow-y:auto">
+          <details class="info-card" style="margin-top:14px" open>
+            <summary>GBW → Molden 批量转换（orca_2mkl，无需 Multiwfn）</summary>
+            <div style="margin-top:10px">
+            <h3 class="section-heading" style="font-size:13px;margin-top:0"><span>路径设置</span></h3>
+            <div class="field">
+              <label class="field-label">优化基态根目录（含各分子子文件夹与 .gbw）</label>
+              <div class="field-row">
+                <input class="input" id="gbwSourceRoot" style="flex:1" placeholder="例如 D:\ORCA_Work\优化基态">
+                <button class="btn" id="btnGbwPickSource">浏览</button>
+              </div>
+              <div style="font-size:11px;color:var(--color-text-muted);margin-top:4px">自动识别同级 S1优化、T1优化 目录，无需分别填写</div>
+            </div>
+            <div class="field">
+              <label class="field-label">转换阶段（Molden 与 FCH 共用）</label>
+              <div class="field-row" style="flex-wrap:wrap;gap:12px;align-items:center">
+                <label class="field-label"><input type="checkbox" class="conv-stage" value="base" checked> 优化基态</label>
+                <label class="field-label"><input type="checkbox" class="conv-stage" value="s1" checked> S1优化</label>
+                <label class="field-label"><input type="checkbox" class="conv-stage" value="t1" checked> T1优化</label>
+                <button class="btn" id="btnConvSaveStages" style="margin-left:auto">保存阶段</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Molden 输出根目录（由优化基态根目录自动派生，无需选择）</label>
+              <div class="field-row">
+                <input class="input" id="gbwTargetRoot" style="flex:1" readonly placeholder="设置优化基态根目录后自动生成（同级 Multiwfn转换）">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">orca_2mkl.exe 路径（留空则自动从设置的 orca.exe 同目录推导）</label>
+              <div class="field-row">
+                <input class="input" id="gbwConverterOverride" style="flex:1" placeholder="留空 = 自动推导">
+                <button class="btn" id="btnGbwPickConverter">浏览</button>
+              </div>
+            </div>
+            <div class="field-row" style="flex-wrap:wrap;align-items:center;gap:10px">
+              <label class="field-label">并发槽位 <input class="input" id="gbwConcurrency" type="number" min="1" max="7" value="2" style="width:55px"></label>
+              <label class="field-label"><input type="checkbox" id="gbwOverwrite"> 覆盖已存在的 Molden</label>
+              <label class="field-label">超时(秒) <input class="input" id="gbwTimeout" type="number" min="30" value="300" style="width:80px"></label>
+            </div>
+            <div class="field-row" style="flex-wrap:wrap;margin-top:10px">
+              <button class="btn" id="btnGbwSavePaths">保存路径</button>
+              <button class="btn" id="btnGbwScan">扫描分子</button>
+              <button class="btn btn-primary" id="btnGbwConvert">批量转换</button>
+              <button class="btn" id="btnGbwOpenTarget">打开输出目录</button>
+            </div>
+            <div id="gbwScanSummary" style="margin-top:10px;color:var(--color-text-muted)">尚未扫描目录。</div>
+            <div id="gbwConvertStatus" style="margin-top:6px"></div>
+            <h3 class="section-heading" style="font-size:13px;margin-top:14px"><span>转换结果</span></h3>
+            <div class="table-wrap" style="margin-top:10px;max-height:340px">
+              <table>
+                <thead><tr><th>阶段</th><th>分子名</th><th>状态</th><th>输出文件</th><th>说明</th></tr></thead>
+                <tbody id="gbwResultBody"><tr><td colspan="5" style="color:var(--color-text-muted)">转换后显示结果</td></tr></tbody>
+              </table>
+            </div>
+            </div>
+          </details>
+
+          <details class="info-card" style="margin-top:14px" open>
+            <summary>Molden → FCH 批量转换（内置 Multiwfn，无需安装）</summary>
+            <div style="margin-top:10px">
+              <div id="fchConverterStatus" style="color:var(--color-text-muted);margin-bottom:8px">正在检测内置转换器…</div>
+              <p style="font-size:12px;line-height:1.7;color:var(--color-text-muted);margin:0 0 8px">
+                按上方所选阶段，扫描 <span class="kbd">Molden输出根目录\各阶段</span> 下的 <span class="kbd">*.molden.input</span>，在每个 Molden 文件所在目录生成同名 <span class="kbd">.fch</span>。<br>
+                使用内置 Multiwfn 的菜单 100 → 2 → 7 导出，中文路径已处理。<br>
+                Multiwfn 随 exe 一起打包，运行时解压到系统临时目录（<span class="kbd">%TEMP%\_MEI…\multiwfn\</span>）再调用，属于正常现象，<b>不是指向外部安装</b>；新电脑无需安装 Multiwfn。
+              </p>
+              <div class="field-row" style="flex-wrap:wrap;align-items:center;gap:10px">
+                <label class="field-label">并发槽位 <input class="input" id="fchConcurrency" type="number" min="1" max="7" value="2" style="width:55px"></label>
+                <label class="field-label"><input type="checkbox" id="fchOverwrite"> 覆盖已存在的 FCH</label>
+                <label class="field-label">超时(秒) <input class="input" id="fchTimeout" type="number" min="30" value="300" style="width:80px"></label>
+              </div>
+              <div class="field-row" style="flex-wrap:wrap;margin-top:10px">
+                <button class="btn" id="btnFchScan">扫描 Molden 文件</button>
+                <button class="btn btn-primary" id="btnFchConvert">批量转 FCH</button>
+              </div>
+              <div id="fchScanSummary" style="margin-top:10px;color:var(--color-text-muted)">尚未扫描。</div>
+              <div id="fchConvertStatus" style="margin-top:6px"></div>
+              <div class="table-wrap" style="margin-top:10px;max-height:260px">
+                <table>
+                  <thead><tr><th>阶段</th><th>分子名</th><th>状态</th><th>输出文件</th><th>说明</th></tr></thead>
+                  <tbody id="fchResultBody"><tr><td colspan="5" style="color:var(--color-text-muted)">转换后显示结果</td></tr></tbody>
+                </table>
+              </div>
+              <p style="font-size:11px;line-height:1.6;color:var(--color-text-muted);margin:8px 0 0">
+                使用 Multiwfn 时须引用：Tian Lu, Feiwu Chen, <i>J. Comput. Chem.</i> 2012, 33, 580–592.
+              </p>
+            </div>
+          </details>
+
+          <details class="info-card" style="margin-top:14px">
+            <summary>空穴 / 电子分布分析（内置 Multiwfn，S1 与 T1）</summary>
+            <div style="margin-top:10px">
+              <div id="heConverterStatus" style="color:var(--color-text-muted);margin-bottom:8px">正在检测内置转换器…</div>
+              <p style="font-size:12px;line-height:1.7;color:var(--color-text-muted);margin:0 0 8px">
+                用 <span class="kbd">.fch</span>（波函数）+ 对应阶段的 <span class="kbd">.out</span>（激发态信息），经内置 Multiwfn 菜单 <span class="kbd">18 → 1</span> 批量导出 <span class="kbd">hole.cub</span> 与 <span class="kbd">electron.cub</span>。<br>
+                <b>只处理 S1优化 与 T1优化</b>两个阶段，输出结构：<span class="kbd">&lt;计算根&gt;\空穴电子分析\&lt;阶段&gt;\&lt;分子&gt;\</span>。<br>
+                Multiwfn 随 exe 一起打包，新电脑无需安装；中文路径已按 GBK 编码处理。
+              </p>
+              <div class="field">
+                <label class="field-label">FCH 根目录（上方 Molden 输出根目录，可浏览改）</label>
+                <div class="field-row">
+                  <input class="input" id="heFchRoot" style="flex:1" placeholder="例如 D:\ORCA_Work\计算\Multiwfn转换">
+                  <button class="btn" id="btnHePickFch">浏览</button>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label">优化基态根目录（自动派生同级 S1/T1 的 .out 与输出目录）</label>
+                <div class="field-row">
+                  <input class="input" id="heSourceRoot" style="flex:1" placeholder="例如 D:\ORCA_Work\计算\优化基态">
+                  <button class="btn" id="btnHePickSource">浏览</button>
+                </div>
+                <div style="font-size:11px;color:var(--color-text-muted);margin-top:4px" id="heOutputRootHint">输出根目录将自动派生为同级「空穴电子分析」</div>
+              </div>
+              <div class="field">
+                <label class="field-label">分析阶段（独立保存，不影响上方 Molden/FCH 的阶段勾选）</label>
+                <div class="field-row" style="flex-wrap:wrap;gap:12px;align-items:center">
+                  <label class="field-label"><input type="checkbox" class="he-stage" value="s1" checked> S1优化</label>
+                  <label class="field-label"><input type="checkbox" class="he-stage" value="t1" checked> T1优化</label>
+                  <button class="btn" id="btnHeSaveConfig" style="margin-left:auto">保存设置</button>
+                </div>
+              </div>
+              <div class="field-row" style="flex-wrap:wrap;align-items:center;gap:10px">
+                <label class="field-label">激发态 <input class="input" id="heExcitedState" type="number" min="1" value="1" style="width:60px"></label>
+                <label class="field-label">并发槽位 <input class="input" id="heConcurrency" type="number" min="1" max="7" value="1" style="width:55px"></label>
+                <label class="field-label"><input type="checkbox" id="heOverwrite"> 覆盖已存在结果</label>
+                <label class="field-label">超时(秒) <input class="input" id="heTimeout" type="number" min="30" value="600" style="width:80px"></label>
+              </div>
+              <div class="field-row" style="flex-wrap:wrap;margin-top:10px">
+                <button class="btn" id="btnHeScan">扫描分子</button>
+                <button class="btn btn-primary" id="btnHeConvert">批量分析</button>
+                <button class="btn" id="btnHeOpenOutput">打开输出目录</button>
+              </div>
+              <div id="heScanSummary" style="margin-top:10px;color:var(--color-text-muted)">尚未扫描。</div>
+              <div id="heConvertStatus" style="margin-top:6px"></div>
+              <div class="table-wrap" style="margin-top:10px;max-height:260px">
+                <table>
+                  <thead><tr><th>阶段</th><th>分子名</th><th>状态</th><th>hole.cub</th><th>electron.cub</th><th>说明</th></tr></thead>
+                  <tbody id="heResultBody"><tr><td colspan="6" style="color:var(--color-text-muted)">分析后显示结果</td></tr></tbody>
+                </table>
+              </div>
+              <p style="font-size:11px;line-height:1.6;color:var(--color-text-muted);margin:8px 0 0">
+                使用 Multiwfn 时须引用：Tian Lu, Feiwu Chen, <i>J. Comput. Chem.</i> 2012, 33, 580–592；空穴-电子分析另请引用 Tian Lu, et al., <i>Carbon</i>, 165, 461–467 (2020).
+              </p>
+            </div>
+          </details>
+
+          <details class="info-card" style="margin-top:14px">
+            <summary>自然轨道跃迁 NTO（内置 Multiwfn，S1 与 T1）</summary>
+            <div style="margin-top:10px">
+              <div id="ntoConverterStatus" style="color:var(--color-text-muted);margin-bottom:8px">正在检测内置转换器…</div>
+              <p style="font-size:12px;line-height:1.7;color:var(--color-text-muted);margin:0 0 8px">
+                用 <span class="kbd">.fch</span>（波函数）+ 对应阶段的 <span class="kbd">.out</span>（激发态信息），经内置 Multiwfn 菜单 <span class="kbd">18 → 6</span> 批量导出自然轨道跃迁 <span class="kbd">.fch</span>。<br>
+                <b>只处理 S1优化 与 T1优化</b>，输出结构：<span class="kbd">&lt;计算根&gt;\自然轨道跃迁\&lt;阶段&gt;\&lt;分子&gt;\&lt;分子&gt;S1NTOs.fch</span>（T1 为 <span class="kbd">T1NTOs.fch</span>）。<br>
+                Multiwfn 随 exe 一起打包，新电脑无需安装；中文路径已按 GBK 编码处理。
+              </p>
+              <div class="field">
+                <label class="field-label">FCH 根目录（例如 Multiwfn转换，可浏览改）</label>
+                <div class="field-row">
+                  <input class="input" id="ntoFchRoot" style="flex:1" placeholder="例如 D:\ORCA_Work\计算\Multiwfn转换">
+                  <button class="btn" id="btnNtoPickFch">浏览</button>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label">优化基态根目录（自动派生同级 S1/T1 的 .out 与输出目录）</label>
+                <div class="field-row">
+                  <input class="input" id="ntoSourceRoot" style="flex:1" placeholder="例如 D:\ORCA_Work\计算\优化基态">
+                  <button class="btn" id="btnNtoPickSource">浏览</button>
+                </div>
+                <div style="font-size:11px;color:var(--color-text-muted);margin-top:4px" id="ntoOutputRootHint">输出根目录将自动派生为同级「自然轨道跃迁」</div>
+              </div>
+              <div class="field">
+                <label class="field-label">分析阶段（独立保存，不影响其他区块）</label>
+                <div class="field-row" style="flex-wrap:wrap;gap:12px;align-items:center">
+                  <label class="field-label"><input type="checkbox" class="nto-stage" value="s1" checked> S1优化</label>
+                  <label class="field-label"><input type="checkbox" class="nto-stage" value="t1" checked> T1优化</label>
+                  <button class="btn" id="btnNtoSaveConfig" style="margin-left:auto">保存设置</button>
+                </div>
+              </div>
+              <div class="field-row" style="flex-wrap:wrap;align-items:center;gap:10px">
+                <label class="field-label">激发态 <input class="input" id="ntoExcitedState" type="number" min="1" value="1" style="width:60px"></label>
+                <label class="field-label">并发槽位 <input class="input" id="ntoConcurrency" type="number" min="1" max="7" value="1" style="width:55px"></label>
+                <label class="field-label"><input type="checkbox" id="ntoOverwrite"> 覆盖已存在结果</label>
+                <label class="field-label">超时(秒) <input class="input" id="ntoTimeout" type="number" min="30" value="600" style="width:80px"></label>
+              </div>
+              <div class="field-row" style="flex-wrap:wrap;margin-top:10px">
+                <button class="btn" id="btnNtoScan">扫描分子</button>
+                <button class="btn btn-primary" id="btnNtoConvert">批量生成 NTO</button>
+                <button class="btn" id="btnNtoOpenOutput">打开输出目录</button>
+              </div>
+              <div id="ntoScanSummary" style="margin-top:10px;color:var(--color-text-muted)">尚未扫描。</div>
+              <div id="ntoConvertStatus" style="margin-top:6px"></div>
+              <div class="table-wrap" style="margin-top:10px;max-height:260px">
+                <table>
+                  <thead><tr><th>阶段</th><th>分子名</th><th>状态</th><th>NTO .fch</th><th>多重度</th><th>说明</th></tr></thead>
+                  <tbody id="ntoResultBody"><tr><td colspan="6" style="color:var(--color-text-muted)">生成后显示结果</td></tr></tbody>
+                </table>
+              </div>
+              <p style="font-size:11px;line-height:1.6;color:var(--color-text-muted);margin:8px 0 0">
+                使用 Multiwfn 时须引用：Tian Lu, Feiwu Chen, <i>J. Comput. Chem.</i> 2012, 33, 580–592.
+              </p>
+
+              <details class="info-card" style="margin-top:12px">
+                <summary>生成轨道 cub 文件（HOMO / LUMO，内置 Multiwfn）</summary>
+                <div style="margin-top:10px">
+                  <div id="orbConverterStatus" style="color:var(--color-text-muted);margin-bottom:8px">正在检测内置转换器…</div>
+                  <p style="font-size:12px;line-height:1.7;color:var(--color-text-muted);margin:0 0 8px">
+                    用上一步生成的 NTO <span class="kbd">.fch</span>，经内置 Multiwfn 菜单 <span class="kbd">200 → 3 → 编号 → 2 → 1</span> 批量导出 HOMO / LUMO 轨道的 <span class="kbd">.cub</span> 文件。<br>
+                    轨道编号自动从 <span class="kbd">.fch</span> 读取（alpha electrons 即 HOMO），无需手工查看；输出到 NTO 分子同目录：<span class="kbd">orb000042.cub</span> / <span class="kbd">orb000043.cub</span>（编号随分子变化）。<br>
+                    无外部脚本依赖，新电脑无需安装 Multiwfn。
+                  </p>
+                  <div style="font-size:11px;color:var(--color-text-muted);margin-bottom:8px" id="orbOutputRootHint">输出根目录：与上方 NTO 相同（自然轨道跃迁）</div>
+                  <div class="field">
+                    <label class="field-label">处理阶段（独立保存，不影响其他区块）</label>
+                    <div class="field-row" style="flex-wrap:wrap;gap:12px;align-items:center">
+                      <label class="field-label"><input type="checkbox" class="orb-stage" value="s1" checked> S1优化</label>
+                      <label class="field-label"><input type="checkbox" class="orb-stage" value="t1" checked> T1优化</label>
+                      <button class="btn" id="btnOrbSaveConfig" style="margin-left:auto">保存设置</button>
+                    </div>
+                  </div>
+                  <div class="field-row" style="flex-wrap:wrap;align-items:center;gap:10px">
+                    <label class="field-label">并发槽位 <input class="input" id="orbConcurrency" type="number" min="1" max="7" value="1" style="width:55px"></label>
+                    <label class="field-label"><input type="checkbox" id="orbOverwrite"> 覆盖已存在结果</label>
+                    <label class="field-label">超时(秒) <input class="input" id="orbTimeout" type="number" min="30" value="600" style="width:80px"></label>
+                  </div>
+                  <div class="field-row" style="flex-wrap:wrap;margin-top:10px">
+                    <button class="btn" id="btnOrbScan">扫描分子</button>
+                    <button class="btn btn-primary" id="btnOrbConvert">批量生成 cub</button>
+                    <button class="btn" id="btnOrbOpenOutput">打开输出目录</button>
+                  </div>
+                  <div id="orbScanSummary" style="margin-top:10px;color:var(--color-text-muted)">尚未扫描。</div>
+                  <div id="orbConvertStatus" style="margin-top:6px"></div>
+                  <div class="table-wrap" style="margin-top:10px;max-height:260px">
+                    <table>
+                      <thead><tr><th>阶段</th><th>分子名</th><th>状态</th><th>轨道编号</th><th>HOMO cub</th><th>LUMO cub</th><th>说明</th></tr></thead>
+                      <tbody id="orbResultBody"><tr><td colspan="7" style="color:var(--color-text-muted)">生成后显示结果</td></tr></tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- VMD VISUALISATION (v1.45) -->
+    <div class="page" id="page-vmd">
+      <div class="main-scroll">
+        <h2 class="section-heading" style="margin-top:0"><span>VMD 可视化</span><span class="heading-line"></span></h2>
+        <details class="info-card" style="margin-top:12px" open>
+          <summary>空穴电子分析（内置 VMD，S1 与 T1）</summary>
+          <div style="margin-top:10px">
+          <div class="info-card" style="padding:12px;margin-bottom:12px">
+            <p style="margin:0">自动扫描「空穴电子分析」输出根下的 <span class="kbd">hole.cub</span> / <span class="kbd">electron.cub</span>，勾选分子后一键在<b>内置 VMD</b>里同时显示空穴（青）与电子（红）等值面。新电脑无需安装 VMD。</p>
+            <p style="margin:8px 0 0;font-size:11px;color:var(--color-text-muted)">许可边界：VMD 由伊利诺伊大学 TCBG 开发，仅供个人/学术/内部使用，<b>禁止随本 exe 对外分发</b>。使用时请引用 VMD（Humphrey, Dalke, Schulten, <i>J. Mol. Graphics</i> 14, 33–38, 1996）及 Multiwfn / 空穴分析文献（见 Multiwfn 分析页）。</p>
+          </div>
+          <div class="field">
+            <label class="field-label">空穴电子分析输出根目录（自动带出，可手动浏览）</label>
+            <div class="field-row">
+              <input class="input" id="vmdHeRoot" style="flex:1" placeholder="例如 D:\ORCA_Work\计算\空穴电子分析">
+              <button class="btn" id="btnVmdPickRoot">浏览</button>
+              <button class="btn" id="btnVmdSaveRoot">保存路径</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">阶段（勾选要显示的阶段）</label>
+            <div class="field-row" style="flex-wrap:wrap;gap:12px">
+              <label class="field-label"><input type="checkbox" class="vmd-stage" value="s1" checked> S1优化</label>
+              <label class="field-label"><input type="checkbox" class="vmd-stage" value="t1" checked> T1优化</label>
+              <button class="btn" id="btnVmdSaveCfg" style="margin-left:auto">保存设置</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">等值面数值（isoval，默认 0.05）</label>
+            <input class="input" id="vmdIsoval" type="number" step="0.01" min="0.001" value="0.05" style="width:120px">
+          </div>
+          <div class="field-row" style="margin:10px 0">
+            <button class="btn btn-primary" id="btnVmdScan">扫描 cub</button>
+            <button class="btn btn-primary" id="btnVmdOpen">打开所选分子</button>
+            <span id="vmdStatus" style="color:var(--color-text-muted);font-size:12px;align-self:center"></span>
+          </div>
+          <div class="info-card" style="padding:8px;margin-top:8px;overflow:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:12px">
+              <thead><tr><th style="text-align:left">选择</th><th style="text-align:left">阶段</th><th style="text-align:left">分子名</th><th style="text-align:left">hole.cub</th><th style="text-align:left">electron.cub</th></tr></thead>
+              <tbody id="vmdResultBody"><tr><td colspan="5" style="color:var(--color-text-muted)">扫描后显示结果</td></tr></tbody>
+            </table>
+          </div>
+
+          <h3 class="section-heading" style="font-size:13px;margin-top:14px"><span>批量生成空穴电子 BMP</span></h3>
+          <div id="heBmpStatus" style="color:var(--color-text-muted);margin-bottom:8px">正在检测内置 VMD…</div>
+          <p style="font-size:11px;line-height:1.7;color:var(--color-text-muted);margin:0 0 8px">
+            沿用上方的<b>输出根目录</b>与 <b>S1/T1 阶段勾选</b>，把每个分子的 <span class="kbd">hole.cub</span> + <span class="kbd">electron.cub</span> 合成一张图，写入该分子目录的 <span class="kbd">&lt;分子名&gt;.bmp</span>。<br>
+            固定参数：isoval 0.002、Licorice 键半径 0.1、白底、正交投影、按分子平面自动正面平铺、2048×1536 / aasamples 24。无需安装 VMD。
+          </p>
+          <div class="field-row" style="flex-wrap:wrap;align-items:center;gap:10px">
+            <label class="field-label">空穴颜色 <input class="input" id="heHoleColor" type="text" placeholder="默认橙 #FF8000" style="width:110px"></label>
+            <label class="field-label">电子颜色 <input class="input" id="heElectronColor" type="text" placeholder="默认蓝 #0080FF" style="width:110px"></label>
+            <button class="btn" id="btnVmdSaveColors">保存颜色</button>
+            <span style="font-size:11px;color:var(--color-text-muted)">支持 #RRGGBB，留空用默认</span>
+          </div>
+          <div class="field-row" style="flex-wrap:wrap;align-items:center;gap:10px">
+            <label class="field-label"><input type="checkbox" id="heBmpOverwrite"> 覆盖已存在的 BMP</label>
+            <button class="btn" id="btnHeBmpScan">扫描 BMP 状态</button>
+            <button class="btn btn-primary" id="btnHeBmpConvert">批量生成 BMP</button>
+            <button class="btn" id="btnHeBmpOpenOutput">打开输出目录</button>
+          </div>
+          <div id="heBmpScanSummary" style="margin-top:8px;color:var(--color-text-muted)">尚未扫描。</div>
+          <div id="heBmpConvertStatus" style="margin-top:6px"></div>
+          <div class="table-wrap" style="margin-top:8px;max-height:260px">
+            <table>
+              <thead><tr><th>阶段</th><th>分子名</th><th>状态</th><th>BMP 大小</th><th>说明</th></tr></thead>
+              <tbody id="heBmpResultBody"><tr><td colspan="5" style="color:var(--color-text-muted)">生成后显示结果</td></tr></tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+
+        <details class="info-card" style="margin-top:12px">
+          <summary>自然轨道跃迁的BMP图片</summary>
+          <div style="margin-top:10px">
+            <div id="vrStatus" style="color:var(--color-text-muted);margin-bottom:8px">正在检测内置 VMD…</div>
+            <p style="font-size:12px;line-height:1.7;color:var(--color-text-muted);margin:0 0 8px">
+              把 NTO 生成的 <span class="kbd">orb*.cub</span> 用内置 VMD 无界面渲染成轨道图片 <span class="kbd">orbNNNNNN.bmp</span>，输出到 cub 所在分子目录，与 cub 一一对应。<br>
+              沿用 Tian Lu 的 <span class="kbd">showorb.vmd</span> 着色 + <span class="kbd">VMDrender.txt</span> 收尾设置，按分子平面自动正面平铺，便于 S1/T1 与 HOMO/LUMO 对比。无需安装 VMD。
+            </p>
+            <p style="font-size:11px;color:var(--color-text-muted);margin:0 0 8px">使用 VMD 时请引用：Humphrey, Dalke, Schulten, <i>J. Mol. Graphics</i> 1996, 14, 33–38；VMD 仅供个人/学术/内部使用。</p>
+            <div class="field">
+              <label class="field-label">自然轨道跃迁根目录（自动带出，可手动浏览）</label>
+              <div class="field-row">
+                <input class="input" id="vrRoot" style="flex:1" placeholder="例如 D:\ORCA_Work\计算\自然轨道跃迁">
+                <button class="btn" id="btnVrPickRoot">浏览</button>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--color-text-muted);margin:8px 0" id="vrOutputRootHint">BMP 写入各 cub 所在分子目录。</div>
+            <div class="field">
+              <label class="field-label">处理阶段（独立保存，不影响其他区块）</label>
+              <div class="field-row" style="flex-wrap:wrap;gap:12px;align-items:center">
+                <label class="field-label"><input type="checkbox" class="vr-stage" value="s1" checked> S1优化</label>
+                <label class="field-label"><input type="checkbox" class="vr-stage" value="t1" checked> T1优化</label>
+                <button class="btn" id="btnVrSaveConfig" style="margin-left:auto">保存设置</button>
+              </div>
+            </div>
+            <div class="field-row" style="flex-wrap:wrap;align-items:center;gap:10px">
+              <label class="field-label">等值面 <input class="input" id="vrIsoval" type="text" value="0.05" style="width:55px"></label>
+              <label class="field-label">分辨率 <input class="input" id="vrRes" type="text" value="2048 1536" style="width:95px"></label>
+              <label class="field-label">抗锯齿 <input class="input" id="vrAa" type="number" min="1" value="24" style="width:55px"></label>
+            </div>
+            <div class="field-row" style="flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px">
+              <label class="field-label">旋转X <input class="input" id="vrRotX" type="text" value="20" style="width:45px"></label>
+              <label class="field-label">旋转Y <input class="input" id="vrRotY" type="text" value="20" style="width:45px"></label>
+              <label class="field-label">缩放 <input class="input" id="vrScale" type="text" value="1.3" style="width:45px"></label>
+              <label class="field-label">HOMO 色 <input class="input" id="vrHomoColor" type="text" placeholder="默认" style="width:90px"></label>
+              <label class="field-label">LUMO 色 <input class="input" id="vrLumoColor" type="text" placeholder="默认" style="width:90px"></label>
+              <label class="field-label">并发槽位 <input class="input" id="vrConcurrency" type="number" min="1" max="7" value="2" style="width:55px"></label>
+              <label class="field-label"><input type="checkbox" id="vrOverwrite"> 覆盖已存在结果</label>
+              <label class="field-label">超时(秒) <input class="input" id="vrTimeout" type="number" min="30" value="180" style="width:75px"></label>
+            </div>
+            <div class="field-row" style="flex-wrap:wrap;margin-top:10px">
+              <button class="btn" id="btnVrScan">扫描分子</button>
+              <button class="btn btn-primary" id="btnVrConvert">批量生成 BMP</button>
+              <button class="btn" id="btnVrOpenOutput">打开输出目录</button>
+            </div>
+            <div id="vrScanSummary" style="margin-top:10px;color:var(--color-text-muted)">尚未扫描。</div>
+            <div id="vrConvertStatus" style="margin-top:6px"></div>
+            <div class="table-wrap" style="margin-top:10px;max-height:260px">
+              <table>
+                <thead><tr><th>阶段</th><th>分子名</th><th>编号</th><th>状态</th><th>BMP 大小</th><th>说明</th></tr></thead>
+                <tbody id="vrResultBody"><tr><td colspan="6" style="color:var(--color-text-muted)">生成后显示结果</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- ELECTROSTATIC POTENTIAL (v1.60) -->
+    <div class="page" id="page-esp">
+      <div class="main-scroll">
+        <h2 class="section-heading" style="margin-top:0"><span>静电势分析</span><span class="heading-line"></span></h2>
+
+        <details class="info-card" style="margin-top:12px">
+          <summary>单个静电势分析（选一个 .fch）</summary>
+          <div style="margin-top:10px">
+            <div class="info-card" style="padding:12px;margin-bottom:12px">
+              <p style="margin:0">选择一个 <span class="kbd">.fch</span> 文件，用内置 Multiwfn 生成电子密度与静电势 cub，再用内置 VMD + Tachyon 渲染成一张 ESP 着色图 <span class="kbd">&lt;分子名&gt;.bmp</span>，写入输出根目录下对应分子文件夹。</p>
+              <p style="margin:8px 0 0;font-size:11px;color:var(--color-text-muted)">固定参数：密度等值面 0.001 a.u.、ESP 色标 −0.015～+0.015 a.u.（BWR，蓝负红正，缩小色标让中心也显出红蓝）、白底正交投影、细 Licorice 骨架（半径 0.12，透明度 0.75）、按分子平面自动正面平铺、2048×1536 / aasamples 24。中间 cub/pdb 在临时目录生成，用完即删；新电脑无需安装 Multiwfn / VMD。</p>
+            </div>
+            <div class="field">
+              <label class="field-label">选择 .fch 文件</label>
+              <div class="field-row">
+                <input class="input" id="espOneFch" style="flex:1" placeholder="例如 D:\ORCA_Work\计算\Multiwfn转换\优化基态\<分子>\<分子>.fch">
+                <button class="btn" id="btnEspPickFch">浏览</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">输出根目录（BMP 写入 &lt;输出根&gt;\&lt;分子名&gt;\&lt;分子名&gt;.bmp）</label>
+              <div class="field-row">
+                <input class="input" id="espOneOutRoot" style="flex:1" placeholder="例如 D:\ORCA_Work\计算\静电势">
+                <button class="btn" id="btnEspOnePickOut">浏览</button>
+              </div>
+            </div>
+            <div class="field-row" style="margin-top:10px;align-items:center;gap:10px;flex-wrap:wrap">
+              <label class="field-label">正电位色（红端） <input class="input" id="espOnePosColor" type="text" placeholder="默认红" style="width:100px"></label>
+              <label class="field-label">负电位色（蓝端） <input class="input" id="espOneNegColor" type="text" placeholder="默认蓝" style="width:100px"></label>
+              <span style="font-size:11px;color:var(--color-text-muted)">#RRGGBB，留空用默认；与下方批量颜色共用，中间白不变</span>
+            </div>
+            <div class="field-row" style="margin-top:10px;align-items:center;gap:10px">
+              <label class="field-label"><input type="checkbox" id="espOneOverwrite"> 覆盖已存在的 BMP</label>
+              <button class="btn btn-primary" id="btnEspOneGenerate">生成静电势图</button>
+              <span id="espOneStatus" style="color:var(--color-text-muted);font-size:12px;align-self:center"></span>
+            </div>
+            <div id="espOneResult" style="margin-top:8px;color:var(--color-text-muted)">尚未生成。</div>
+          </div>
+        </details>
+
+        <details class="info-card" style="margin-top:12px">
+          <summary>批量静电势分析（扫描 FCH 根目录）</summary>
+          <div style="margin-top:10px">
+            <div class="info-card" style="padding:12px;margin-bottom:12px">
+              <p style="margin:0">扫描 FCH 根目录下所有 <span class="kbd">&lt;分子&gt;\&lt;分子&gt;.fch</span>，勾选分子后一键批量生成 ESP 着色图 <span class="kbd">&lt;分子名&gt;.bmp</span> 到输出根目录。每个分子串行完成 Multiwfn → VMD → Tachyon，单个失败不中断其余；同名 BMP 默认跳过，勾选「覆盖」才重跑。</p>
+              <p style="margin:8px 0 0;font-size:11px;color:var(--color-text-muted)">中间 cub/pdb 在临时目录生成、用完即删，不写入你的目录。许可边界：使用 VMD 时请引用 VMD（Humphrey, Dalke, Schulten, <i>J. Mol. Graphics</i> 14, 33–38, 1996）及 Multiwfn 文献。</p>
+            </div>
+            <div class="field">
+              <label class="field-label">FCH 源根目录</label>
+              <div class="field-row">
+                <input class="input" id="espSrcRoot" style="flex:1" placeholder="例如 D:\ORCA_Work\计算\Multiwfn转换\优化基态">
+                <button class="btn" id="btnEspPickSrc">浏览</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">输出根目录</label>
+              <div class="field-row">
+                <input class="input" id="espOutRoot" style="flex:1" placeholder="例如 D:\ORCA_Work\计算\静电势">
+                <button class="btn" id="btnEspPickOut">浏览</button>
+                <button class="btn" id="btnEspSaveCfg">保存设置</button>
+              </div>
+            </div>
+            <div class="field-row" style="margin-top:10px;align-items:center;gap:10px;flex-wrap:wrap">
+              <label class="field-label">正电位色（红端） <input class="input" id="espPosColor" type="text" placeholder="默认红" style="width:100px"></label>
+              <label class="field-label">负电位色（蓝端） <input class="input" id="espNegColor" type="text" placeholder="默认蓝" style="width:100px"></label>
+              <span style="font-size:11px;color:var(--color-text-muted)">#RRGGBB，留空用默认；中间白不变，颜色随 VMD 页「保存颜色」一起保存</span>
+            </div>
+            <div class="field-row" style="margin-top:10px;align-items:center;gap:10px;flex-wrap:wrap">
+              <label class="field-label"><input type="checkbox" id="espOverwrite"> 覆盖已存在的 BMP</label>
+              <button class="btn" id="btnEspScan">扫描分子</button>
+              <button class="btn btn-primary" id="btnEspGenerate">批量生成 BMP</button>
+              <button class="btn" id="btnEspOpenOutput">打开输出目录</button>
+            </div>
+            <div id="espStatus" style="color:var(--color-text-muted);margin-top:8px;font-size:12px">正在检测内置工具…</div>
+            <div id="espScanSummary" style="margin-top:6px;color:var(--color-text-muted)">尚未扫描。</div>
+            <div id="espConvertStatus" style="margin-top:6px"></div>
+            <div class="table-wrap" style="margin-top:8px;max-height:300px">
+              <table>
+                <thead><tr><th>选择</th><th>分子名</th><th>BMP 状态</th><th>BMP 大小</th><th>视角</th><th>说明</th></tr></thead>
+                <tbody id="espResultBody"><tr><td colspan="6" style="color:var(--color-text-muted)">扫描后显示结果</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- ADSORPTION ENERGY (v1.58) -->
+    <div class="page" id="page-adsorption">
+      <div class="main-scroll">
+        <h2 class="section-heading" style="margin-top:0"><span>吸附能计算</span><span class="heading-line"></span></h2>
+
+        <details class="info-card" style="margin-top:12px" open>
+          <summary>氧吸附计算（固定三体系）</summary>
+          <div style="margin-top:10px">
+        <div class="info-card" style="margin-top:12px">
+          <p>固定三个体系：<b>CDs@尿素</b>、<b>CDs@尿素+氧气</b>、<b>氧气</b>。一键依次完成优化基态 → 单点能 → 能量提取 → Excel → 画图；体系之间串行运行，单个失败不中断其余体系。</p>
+          <p style="margin:8px 0 0;font-size:11px;color:var(--color-text-muted)">优化固定 B3LYP/def2-TZVPP/RIJCOSX，单点固定 PBE0/def2-TZVP/CPCM(water)。核数与内存沿用「一键流水」的优化基态设置，不新增方法输入框。氧气沿用示例的 0 1 电荷/多重度，不自动改为三重态。</p>
+        </div>
+
+        <div class="info-card" style="margin-top:12px">
+          <div class="field">
+            <label class="field-label">氧吸附根目录</label>
+            <div class="field-row">
+              <input class="input" id="adsRoot" style="flex:1" placeholder="D:\ORCA_Work\计算\氧吸附">
+              <button class="btn" id="btnAdsPickRoot">浏览</button>
+              <button class="btn" id="btnAdsSaveConfig">保存设置</button>
+              <button class="btn" id="btnAdsScan">扫描状态</button>
+            </div>
+            <div class="tech-hint" style="margin-top:6px" id="adsStatus">正在读取状态…</div>
+            <div class="tech-hint" style="margin-top:4px" id="adsScanSummary">尚未扫描。</div>
+          </div>
+
+          <div class="field-row" style="margin-top:12px;align-items:center">
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px">
+              <input type="checkbox" id="adsOverwrite"> 覆盖已存在结果
+            </label>
+            <button class="btn btn-primary" id="btnAdsStart">开始完整计算</button>
+            <button class="btn" id="btnAdsStop" disabled>停止</button>
+            <button class="btn" id="btnAdsOpenExcel" disabled>打开 Excel</button>
+            <button class="btn" id="btnAdsOpenRoot">打开根目录</button>
+          </div>
+
+          <div style="margin-top:12px">
+            <div style="font-size:12px;color:var(--color-text-muted)" id="adsProgress">进度：0 / 3</div>
+            <div style="height:8px;background:var(--color-surface-2);border-radius:4px;margin-top:6px;overflow:hidden">
+              <div id="adsProgressBar" style="height:100%;width:0%;background:var(--color-primary);transition:width .3s"></div>
+            </div>
+            <div class="tech-hint" style="margin-top:6px" id="adsCurrent">当前体系：—</div>
+          </div>
+        </div>
+
+        <div class="info-card" style="margin-top:12px">
+          <h3 class="section-heading" style="font-size:13px;margin-top:0"><span>体系进度</span></h3>
+          <div class="table-wrap" style="max-height:300px">
+            <table>
+              <thead><tr><th>体系</th><th>优化基态</th><th>单点能</th><th>单点能(Hartree)</th><th>画图</th><th>说明</th></tr></thead>
+              <tbody id="adsResultBody">
+                <tr><td colspan="6" style="color:var(--color-text-muted)">尚未运行</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="info-card" style="margin-top:12px">
+          <h3 class="section-heading" style="font-size:13px;margin-top:0"><span>吸附能汇总</span></h3>
+          <p class="tech-hint" style="margin:6px 0 10px">Eads = E(CDs@尿素+氧气) − [E(CDs@尿素) + E(氧气)]。Excel 写入根目录 <span class="kbd">吸附能汇总.xlsx</span>，三种单位同时给出。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>体系</th><th>单点能(Hartree)</th><th>Eads(Hartree)</th><th>Eads(eV)</th><th>Eads(kcal/mol)</th></tr></thead>
+              <tbody id="adsEnergyBody">
+                <tr><td colspan="5" style="color:var(--color-text-muted)">计算后显示</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tech-hint" id="adsEadsStatus" style="margin-top:8px">—</div>
+        </div>
+          </div>
+        </details>
+
+        <details class="info-card" style="margin-top:12px">
+          <summary>通用吸附能计算</summary>
+          <div style="margin-top:10px">
+            <div class="info-card" style="padding:12px;margin-bottom:0">
+              <p style="margin:0">面向任意吸附质与基底体系的通用吸附能计算流程，正在建设中。</p>
+              <p class="tech-hint" style="margin:8px 0 0">即将支持：自定义体系清单与目录规范、吸附质与基底配对、能量提取与吸附能汇总。当前请先在上方「氧吸附计算（固定三体系）」中使用已完成的固定流程。</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- SPECTRUM CALCULATION (v1.83) -->
+    <div class="page" id="page-speccalc">
+      <div class="main-scroll">
+        <h2 class="section-heading" style="margin-top:0"><span>光谱计算</span><span class="heading-line"></span></h2>
+        <div class="info-card">
+          <p>基于<b>优化基态</b>结构，为九种光谱批量生成 ORCA 输入文件（版本无关，Raman 按所选版本自动切换语法）。源目录：每个分子一个文件夹，内含 <span class="kbd">.xyz</span>；输出：<span class="kbd">目标根目录\分子名\分子名.inp</span>。已有 <span class="kbd">.inp</span> 会被覆盖。</p>
+          <p class="tech-hint" style="margin-top:6px">单点类：UVVIS / ECD / NMR / FLUOR / XPS / XAS；频率类：IR / RAMAN / VCD（基于优化结构跑频率，不再 Opt）。XPS/XAS 与荧光模板需按体系核对官方手册后再跑；每种谱可选跨版本泛函/基组预设，仍可手动改方法行。</p>
+        </div>
+        <div id="specCalcSections"></div>
+        <details class="info-card" id="specBatchPlotBox" style="margin-top:10px">
+          <summary>批量出图 · 九种谱各自扫描，按分子名保存图与作图数据</summary>
+          <p class="tech-hint" style="margin:8px 0">为每种谱选一个已算完的根目录（内含 <span class="kbd">分子\分子.out</span>），再统一选一个保存根目录。程序在每个分子文件夹下写出 <span class="kbd">图.png / 图.svg / 峰数据.csv / 完整解析.json</span>。缺失的谱跳过，不造假数据。</p>
+          <div id="specBatchRows"></div>
+          <div class="field-row" style="margin-top:10px">
+            <input class="input" id="specSaveRoot" style="flex:1" placeholder="保存根目录（按分子名建子文件夹）">
+            <button class="btn" id="btnSpecSavePick">浏览保存目录</button>
+            <button class="btn btn-primary" id="btnSpecBatchPlot">批量出图</button>
+          </div>
+          <div id="specBatchStatus" class="tech-hint" style="margin-top:8px"></div>
+        </details>
+      </div>
+    </div>
+
+    <!-- RESULTS (v1.28) -->
+    <div class="page" id="page-results">
+      <div class="main-scroll">
+        <h2 class="section-heading" style="margin-top:0"><span>结果汇总</span><span class="heading-line"></span></h2>
+        <div class="info-card">
+          <p>扫描指定根目录下每个分子的 <span class="kbd">.out</span>，从文件真值提取最终能量、收敛状态与激发态。没有的数值显示「—」，不猜测。</p>
+          <div class="field-row" style="margin-top:10px">
+            <input class="input" id="resRoot" style="flex:1" placeholder="选择输出根目录（例如 S1优化）">
+            <button class="btn" id="btnResPick">浏览</button>
+            <button class="btn btn-primary" id="btnResScan">扫描</button>
+          </div>
+          <details class="res-extra" id="resExtraBox" style="margin-top:10px">
+            <summary>可选：附加分子级指标（路径留空即跳过该组）</summary>
+            <p class="tech-hint" style="margin:8px 0">按<b>同名分子</b>把下面目录的 <span class="kbd">分子/分子.out</span> 与主表配对；填了才算，空着则该组显示「—」。不修改任何计算产物。</p>
+            <div class="field-row" style="margin-top:6px"><input class="input" id="resS1Root" style="flex:1" placeholder="S1优化 根目录（光物理参数）"><button class="btn" data-res-pick="resS1Root">浏览</button></div>
+            <div class="field-row" style="margin-top:6px"><input class="input" id="resT1Root" style="flex:1" placeholder="T1优化 根目录（光物理参数）"><button class="btn" data-res-pick="resT1Root">浏览</button></div>
+            <div class="field-row" style="margin-top:6px"><input class="input" id="resSocRoot" style="flex:1" placeholder="SOC计算 根目录（光物理参数）"><button class="btn" data-res-pick="resSocRoot">浏览</button></div>
+            <div class="field-row" style="margin-top:6px"><input class="input" id="resGlobalRoot" style="flex:1" placeholder="基态 根目录（全局特征）"><button class="btn" data-res-pick="resGlobalRoot">浏览</button></div>
+          </details>
+          <div class="field-row" style="margin-top:8px;flex-wrap:wrap">
+            <input class="input" id="resFilter" style="width:200px" placeholder="搜索分子名">
+            <label class="field-label" style="white-space:nowrap"><input type="checkbox" id="resOnlyUnfinished"> 只看未完成</label>
+            <label class="field-label" style="white-space:nowrap"><input type="checkbox" id="resOnlyUnconverged"> 只看未收敛</label>
+            <label class="field-label" style="white-space:nowrap"><input type="checkbox" id="resOnlyStates"> 只看有激发态</label>
+            <button class="btn" id="btnResFeaturesCsv" title="深度解析每个 .out，导出 25 列分子级特征（电荷/轨道/键级/谱峰数等）">导出全部特征 CSV</button>
+            <button class="btn" id="btnResCsv" style="margin-left:auto" title="只导出计算成功的分子（finished=done），失败分子不写入 CSV">导出 CSV（仅成功）</button>
+          </div>
+          <div id="resSummary" class="tech-hint" style="margin-top:8px">尚未扫描。</div>
+        </div>
+        <div class="info-card" style="margin-top:10px;overflow:auto">
+          <table class="res-table" id="resTable">
+            <thead><tr><th data-sort="molecule">分子</th><th data-sort="energy_hartree">能量 (hartree)</th><th data-sort="opt_converged">优化收敛</th><th data-sort="state_count">激发态数</th><th data-sort="peak_wavelength_nm">最强波长 (nm)</th><th data-sort="peak_osc">振子强度</th><th>操作</th></tr></thead>
+            <tbody id="resBody"><tr><td colspan="7" style="text-align:center;color:var(--color-text-muted)">扫描后显示结果</td></tr></tbody>
+          </table>
+        </div>
+        <!-- v1.78: ORCA 深度解析 + 九种光谱（源自 OrcaView MIT 解析层） -->
+        <details class="info-card res-extra" id="specPanel" style="margin-top:10px">
+          <summary>光谱分析 · 深度解析（IR / Raman / UV-Vis / ECD / VCD / NMR / 荧光 / XPS / XAS）</summary>
+          <p class="tech-hint" style="margin:8px 0">选一个 ORCA <span class="kbd">.out</span>，自动列出该文件包含的谱；点谱标签看曲线。悬停读数值，可调展宽（FWHM）与线型。数据从文件真值解析，缺的显示「该文件无此谱」。</p>
+          <div class="field-row" style="margin-top:6px;flex-wrap:wrap">
+            <input class="input" id="specOutPath" style="flex:1;min-width:260px" placeholder="选择 ORCA .out 文件">
+            <button class="btn" id="btnSpecPick">浏览</button>
+            <button class="btn btn-primary" id="btnSpecLoad">解析并列出光谱</button>
+          </div>
+          <div id="specTabs" class="spec-tabs" style="margin-top:10px;display:none"></div>
+          <div class="field-row" id="specControls" style="margin-top:8px;flex-wrap:wrap;display:none">
+            <label class="field-label" style="white-space:nowrap">展宽 FWHM <input class="input" id="specFwhm" type="number" value="20" min="1" max="500" style="width:80px"></label>
+            <label class="field-label" style="white-space:nowrap">线型 <select class="input" id="specShape" style="width:100px"><option value="lorentzian">洛伦兹</option><option value="gaussian">高斯</option></select></label>
+            <label class="field-label" style="white-space:nowrap" id="specTransWrap"><input type="checkbox" id="specTrans" checked> 红外透过率 %T</label>
+            <button class="btn" id="btnSpecRedraw">重绘</button>
+            <button class="btn" id="btnSpecCompare" title="把当前谱加入对比，可叠加多个分子">＋加入对比</button>
+            <button class="btn" id="btnSpecClearCompare" title="清空对比列表">清空对比</button>
+            <button class="btn" id="btnSpecPng" style="margin-left:auto">导出 PNG</button>
+            <button class="btn" id="btnSpecSvg">导出 SVG</button>
+          </div>
+          <div id="specCompareList" class="tech-hint" style="margin-top:6px;display:none"></div>
+          <div id="specChartBox" style="margin-top:10px;background:var(--color-surface-alt,#0f172a);border:1px solid var(--color-border,#1e293b);border-radius:8px;padding:8px;min-height:300px">
+            <div id="specEmpty" style="color:var(--color-text-muted);text-align:center;padding:100px 0">加载 .out 后显示光谱曲线</div>
+            <svg id="specSvg" viewBox="0 0 900 380" style="width:100%;height:auto;display:none;font-family:Arial,sans-serif"></svg>
+          </div>
+          <div id="specDetail" class="tech-hint" style="margin-top:8px"></div>
+        </details>
+
+        <details class="info-card res-extra" id="resExtraResult" style="margin-top:10px" hidden>
+          <summary id="resExtraSummary">附加分子级指标（默认收起）</summary>
+          <div style="overflow:auto;margin-top:8px">
+            <table class="res-table" id="resPhotoTable">
+              <thead><tr id="resPhotoHead"></tr></thead>
+              <tbody id="resPhotoBody"><tr><td colspan="11" style="text-align:center;color:var(--color-text-muted)">填写 S1/T1/SOC 路径后扫描显示</td></tr></tbody>
+            </table>
+          </div>
+          <div style="overflow:auto;margin-top:12px">
+            <table class="res-table" id="resGlobalTable">
+              <thead><tr id="resGlobalHead"></tr></thead>
+              <tbody id="resGlobalBody"><tr><td colspan="11" style="text-align:center;color:var(--color-text-muted)">填写基态路径后扫描显示</td></tr></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="page" id="page-settings">
+      <div class="main-scroll">
+        <h2 class="section-heading" style="margin-top:0"><span>设置与说明</span><span class="heading-line"></span></h2>
+
+        <div class="info-card">
+          <h3>ORCA 程序路径</h3>
+          <div class="field-row" style="margin-top:8px">
+            <input class="input" id="setOrcaPath" placeholder="选择 orca.exe，或手动粘贴完整路径">
+            <button class="btn" id="btnSetPickOrca">浏览</button>
+          </div>
+          <p style="margin-top:6px;color:#94a3b8;font-size:12px">若「浏览」弹不出文件窗口，可手动把 orca.exe 的完整路径粘贴到上方输入框，再点「重新识别」。</p>
+          <div class="field-row" style="margin-top:10px">
+            <input class="input" id="setExtraArgs" placeholder="默认附加参数（可选）">
+            <button class="btn btn-primary" id="btnSaveSettings">保存设置</button>
+          </div>
+          <div class="field-row" style="margin-top:10px;flex-wrap:wrap">
+            <label class="field-label">ORCA 版本</label>
+            <input class="input" id="setOrcaProfile" placeholder="unknown / 6.1 / 7.0" style="width:180px">
+            <button class="btn" id="btnRedetect" style="margin-left:6px">重新识别</button>
+            <button class="btn" id="btnTestBrowse" style="margin-left:6px" title="测试文件选择窗口能否正常弹出">测试浏览</button>
+            <label class="field-label">并发槽位</label>
+            <input class="input" id="setConcurrency" type="number" min="1" max="7" value="1" style="width:80px">
+            <label class="field-label"><input type="checkbox" id="setNotifications"> 完成通知</label>
+            <label class="field-label"><input type="checkbox" id="setManifest" checked> 实验档案</label>
+            <button class="btn" id="btnTestNotification" style="margin-left:6px">测试通知</button>
+          </div>
+          <p id="detectStatus" style="margin-top:10px;color:#94a3b8">选择 orca.exe 后会自动识别版本与硬件，并填入上方版本和并发槽位。</p>
+          <p style="margin-top:6px">GPU 功能属 ORCA 7（12 月 8 日发布）。当前模板不生成任何 GPU 关键词；请确认版本后再手动填写。路径保存在数据目录的 <span class="kbd">config.json</span>。</p>
+        </div>
+
+        <div class="info-card">
+          <h3>怎么用</h3>
+          <ul>
+            <li>先在设置里选一次 <b>orca.exe</b>，之后不用再选。</li>
+            <li>到「一键流水」填<b>优化基态根目录</b>，先在启动前选好 <b>六阶段（含振动）</b> 或 <b>前五阶段（不跑振动）</b>，程序会按所选阶段生成 .inp。</li>
+            <li>点 <b>扫描分子</b> 预览，再点 <b>一键开始流水</b>，进度与日志在本页实时显示；运行中模式锁定，切换只影响下次。</li>
+            <li>支持 <b>阶段级断点续跑</b>：按目录产物判定，已算完的阶段自动跳过；失败的分子文件夹直接移入回收站（可恢复，前五阶段模式不碰振动目录），不再额外留存记录文件。</li>
+            <li>跑完后点 <b>最终检验并对齐目录</b>：先看只读预览（各目录分子数、将移除哪些分子），确认后才把不一致分子从所选阶段的目录整文件夹移入回收站；取消零改动。检验范围跟随当前的六阶段／前五阶段模式：五阶段模式下振动目录不参与检验、不会被改动。若某个所选阶段目录缺失导致交集为空，程序会拒绝执行以免误删全部。</li>
+            <li>需要单独试算某个 .inp 时，请直接用命令行运行 ORCA。</li>
+            <li>要把优化基态的 <b>.gbw</b> 转成 Molden（供 Multiwfn 等读波函数），到「<b>Multiwfn 分析</b>」页：选好优化基态根目录，Molden 输出目录会自动在其同级生成 <b>Multiwfn转换</b>（不存在时自动建好），点批量转换即可。转换调用 ORCA 自带的 <b>orca_2mkl.exe</b>（从设置页的 orca.exe 同目录自动推导，也可手动指定），<b>不需要安装 Multiwfn</b>。注意：ORCA 本身必须已安装；ORCA 7 发布后装好 7.x 并把设置页的 orca.exe 指向它即可。同页下方的「Molden → FCH 批量转换」使用程序内置的 Multiwfn 导出 Gaussian FCH 文件，新电脑无需安装 Multiwfn；按 Multiwfn 许可，使用时须引用 Tian Lu, Feiwu Chen, <i>J. Comput. Chem.</i> 2012, 33, 580–592。同页最下方的「空穴 / 电子分布分析」用 FCH + 对应阶段的 <b>.out</b> 经内置 Multiwfn 批量导出 <b>hole.cub</b> / <b>electron.cub</b>，只处理 S1/T1 两阶段，产物放在计算根目录下的 <b>空穴电子分析</b> 文件夹（按阶段、分子分目录）；空穴-电子分析另请引用 Tian Lu, et al., <i>Carbon</i>, 165, 461–467 (2020)。</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>数据保存到哪</h3>
+          <p>配置在 <span class="kbd">config.json</span>，运行状态在 <span class="kbd">pipeline_state.json</span>，运行日志在 <span class="kbd">logs/run_日期.log</span>，都在用户数据目录 <span class="kbd">%APPDATA%\ChemSuite_Pro</span>（v1.46 起由旧目录自动迁移；旧版 exe 同目录的文件已在更早的升级中迁出并移入回收站）。卸载或重新打包都不会丢。失败的分子直接移入回收站（可恢复），不再额外留存记录文件。</p>
+          <button class="btn" id="btnOpenDataDir" style="margin-top:8px">打开数据目录</button>
+        </div>
+
+        <div class="info-card">
+          <h3>版本信息</h3>
+          <p id="appInfo">—</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- v1.31 final directory alignment: read-only preview -> explicit confirm -->
+  <div class="modal-backdrop hidden" id="auditModal">
+    <div class="modal-card audit-modal" role="dialog" aria-modal="true" aria-labelledby="auditModalTitle">
+      <div class="modal-head">
+        <h3 id="auditModalTitle">最终检验 · 目录一致性预览</h3>
+        <button class="modal-close" id="auditModalClose" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body" id="auditModalBody"></div>
+      <div class="modal-foot">
+        <button class="btn" id="auditBtnCancel">取消（不做任何改动）</button>
+        <button class="btn btn-danger" id="auditBtnApply" disabled>确认对齐（移入回收站）</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/app.js"></script>
+  <script src="js/spectrum.js"></script>
+  <script src="js/spectrum_calc.js"></script>
+</body>
+</html>

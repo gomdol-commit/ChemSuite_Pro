@@ -1,0 +1,1063 @@
+{
+  "schema_version": 2,
+  "source_path": "D:\\ORCA_Work\\Sample\\IR_h2o_freq.out",
+  "source_file": "IR_h2o_freq.out",
+  "file_kind": "orca_out",
+  "encoding": "utf-8",
+  "opt_curve": {
+    "schema_version": 1,
+    "program": "ORCA",
+    "version": "6.1.1",
+    "source": "D:\\ORCA_Work\\Sample\\IR_h2o_freq.out",
+    "kind": "opt",
+    "is_ts": false,
+    "ts_index": null,
+    "steps": [
+      {
+        "energy": -76.370306986339,
+        "values": {
+          "rms_gradient": 0.0091300689,
+          "max_gradient": 0.0114727772,
+          "rms_step": 0.0173910108,
+          "max_step": 0.0218033037
+        },
+        "targets": {
+          "rms_gradient": 0.0001,
+          "max_gradient": 0.0003,
+          "rms_step": 0.002,
+          "max_step": 0.004
+        },
+        "converged": {
+          "rms_gradient": false,
+          "max_gradient": false,
+          "rms_step": false,
+          "max_step": false
+        },
+        "opt_cycle": 1
+      },
+      {
+        "energy": -76.370556247855,
+        "values": {
+          "energy_change": -0.0002492615,
+          "rms_gradient": 0.0009409176,
+          "max_gradient": 0.0016279294,
+          "rms_step": 0.0029892385,
+          "max_step": 0.005133953
+        },
+        "targets": {
+          "energy_change": 5e-06,
+          "rms_gradient": 0.0001,
+          "max_gradient": 0.0003,
+          "rms_step": 0.002,
+          "max_step": 0.004
+        },
+        "converged": {
+          "energy_change": false,
+          "rms_gradient": false,
+          "max_gradient": false,
+          "rms_step": false,
+          "max_step": false
+        },
+        "opt_cycle": 2
+      },
+      {
+        "energy": -76.370562613077,
+        "values": {
+          "energy_change": -6.3652e-06,
+          "rms_gradient": 0.0004355714,
+          "max_gradient": 0.0007535053,
+          "rms_step": 0.0025211669,
+          "max_step": 0.0043550144
+        },
+        "targets": {
+          "energy_change": 5e-06,
+          "rms_gradient": 0.0001,
+          "max_gradient": 0.0003,
+          "rms_step": 0.002,
+          "max_step": 0.004
+        },
+        "converged": {
+          "energy_change": false,
+          "rms_gradient": false,
+          "max_gradient": false,
+          "rms_step": false,
+          "max_step": false
+        },
+        "opt_cycle": 3
+      },
+      {
+        "energy": -76.370560903613,
+        "values": {
+          "energy_change": 1.7095e-06,
+          "rms_gradient": 4.1928e-06,
+          "max_gradient": 4.8983e-06,
+          "rms_step": 1.40746e-05,
+          "max_step": 1.9704e-05
+        },
+        "targets": {
+          "energy_change": 5e-06,
+          "rms_gradient": 0.0001,
+          "max_gradient": 0.0003,
+          "rms_step": 0.002,
+          "max_step": 0.004
+        },
+        "converged": {
+          "energy_change": true,
+          "rms_gradient": true,
+          "max_gradient": true,
+          "rms_step": true,
+          "max_step": true
+        },
+        "opt_cycle": 4
+      }
+    ],
+    "converged": true,
+    "terminated": true,
+    "frequencies": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1709.43,
+      3716.48,
+      3840.13
+    ],
+    "imag_frequencies": [],
+    "memory_modules": [
+      {
+        "module": "STARTUP",
+        "mb": 9.6
+      },
+      {
+        "module": "GUESS",
+        "mb": 5.4
+      },
+      {
+        "module": "LEANSCF",
+        "mb": 4.4
+      },
+      {
+        "module": "PROPINT",
+        "mb": 5.5
+      },
+      {
+        "module": "SCFGRAD",
+        "mb": 25.2
+      },
+      {
+        "module": "STARTUP",
+        "mb": 9.6
+      },
+      {
+        "module": "GUESS",
+        "mb": 5.4
+      },
+      {
+        "module": "LEANSCF",
+        "mb": 4.5
+      },
+      {
+        "module": "PROPINT",
+        "mb": 5.5
+      },
+      {
+        "module": "SCFGRAD",
+        "mb": 25.2
+      },
+      {
+        "module": "STARTUP",
+        "mb": 9.6
+      },
+      {
+        "module": "GUESS",
+        "mb": 5.4
+      },
+      {
+        "module": "LEANSCF",
+        "mb": 4.5
+      },
+      {
+        "module": "PROPINT",
+        "mb": 5.5
+      },
+      {
+        "module": "SCFGRAD",
+        "mb": 25.2
+      },
+      {
+        "module": "STARTUP",
+        "mb": 9.6
+      },
+      {
+        "module": "GUESS",
+        "mb": 5.4
+      },
+      {
+        "module": "LEANSCF",
+        "mb": 4.5
+      },
+      {
+        "module": "PROPINT",
+        "mb": 5.5
+      },
+      {
+        "module": "SCFGRAD",
+        "mb": 25.2
+      },
+      {
+        "module": "STARTUP",
+        "mb": 9.6
+      },
+      {
+        "module": "GUESS",
+        "mb": 5.4
+      },
+      {
+        "module": "LEANSCF",
+        "mb": 4.6
+      },
+      {
+        "module": "PROPINT",
+        "mb": 6.4
+      },
+      {
+        "module": "SCFRESP",
+        "mb": 4.7
+      },
+      {
+        "module": "PROP",
+        "mb": 25.3
+      }
+    ],
+    "maxcore_mb": 2000.0,
+    "coordinates": [],
+    "coordinate_label": null,
+    "trajectory_name": null,
+    "neb_converged": false
+  },
+  "orca_version": "6.1.1",
+  "orca_major": "6",
+  "final_energy": -76.370565030367,
+  "n_energy_lines": 5,
+  "converged": true,
+  "terminated_normally": true,
+  "n_atoms": 3,
+  "geometry": [
+    {
+      "symbol": "O",
+      "x": -0.00484,
+      "y": -0.005927,
+      "z": 0.0
+    },
+    {
+      "symbol": "H",
+      "x": 0.964036,
+      "y": -0.000513,
+      "z": 0.0
+    },
+    {
+      "symbol": "H",
+      "x": -0.242196,
+      "y": 0.93344,
+      "z": 0.0
+    }
+  ],
+  "charge": 0,
+  "multiplicity": 1,
+  "route": "B3LYP 6-31G* D3BJ Opt Freq",
+  "input_echo": "! B3LYP 6-31G* D3BJ Opt Freq\n\n%pal\n  nprocs 4\nend\n\n%maxcore 2000\n\n* xyz 0 1\nO      0.000000    0.000000    0.000000\nH      0.957000    0.000000    0.000000\nH     -0.240000    0.927000    0.000000\n*\n",
+  "task": "freq",
+  "is_opt": true,
+  "is_ts": false,
+  "is_irc": false,
+  "is_scan": false,
+  "is_neb": false,
+  "is_md": false,
+  "frames": [
+    {
+      "atoms": [
+        {
+          "symbol": "O",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "symbol": "H",
+          "x": 0.957,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "symbol": "H",
+          "x": -0.24,
+          "y": 0.927,
+          "z": 0.0
+        }
+      ],
+      "opt_cycle": 1
+    },
+    {
+      "atoms": [
+        {
+          "symbol": "O",
+          "x": -0.003278,
+          "y": -0.003897,
+          "z": 0.0
+        },
+        {
+          "symbol": "H",
+          "x": 0.965259,
+          "y": -0.003076,
+          "z": 0.0
+        },
+        {
+          "symbol": "H",
+          "x": -0.244981,
+          "y": 0.933972,
+          "z": 0.0
+        }
+      ],
+      "opt_cycle": 2
+    },
+    {
+      "atoms": [
+        {
+          "symbol": "O",
+          "x": -0.004139,
+          "y": -0.005015,
+          "z": 0.0
+        },
+        {
+          "symbol": "H",
+          "x": 0.964638,
+          "y": -0.001705,
+          "z": 0.0
+        },
+        {
+          "symbol": "H",
+          "x": -0.243499,
+          "y": 0.93372,
+          "z": 0.0
+        }
+      ],
+      "opt_cycle": 3
+    },
+    {
+      "atoms": [
+        {
+          "symbol": "O",
+          "x": -0.004845,
+          "y": -0.005932,
+          "z": 0.0
+        },
+        {
+          "symbol": "H",
+          "x": 0.964037,
+          "y": -0.00051,
+          "z": 0.0
+        },
+        {
+          "symbol": "H",
+          "x": -0.242193,
+          "y": 0.933442,
+          "z": 0.0
+        }
+      ],
+      "opt_cycle": 4
+    },
+    {
+      "atoms": [
+        {
+          "symbol": "O",
+          "x": -0.00484,
+          "y": -0.005927,
+          "z": 0.0
+        },
+        {
+          "symbol": "H",
+          "x": 0.964036,
+          "y": -0.000513,
+          "z": 0.0
+        },
+        {
+          "symbol": "H",
+          "x": -0.242196,
+          "y": 0.93344,
+          "z": 0.0
+        }
+      ]
+    }
+  ],
+  "irc_points": [],
+  "md_steps": [],
+  "nmr": [],
+  "nmr_2d": [],
+  "frequencies": [
+    {
+      "mode": 0,
+      "freq": 0.0,
+      "intensity": null,
+      "imaginary": false,
+      "kind": "translation"
+    },
+    {
+      "mode": 1,
+      "freq": 0.0,
+      "intensity": null,
+      "imaginary": false,
+      "kind": "translation"
+    },
+    {
+      "mode": 2,
+      "freq": 0.0,
+      "intensity": null,
+      "imaginary": false,
+      "kind": "translation"
+    },
+    {
+      "mode": 3,
+      "freq": 0.0,
+      "intensity": null,
+      "imaginary": false,
+      "kind": "rotation"
+    },
+    {
+      "mode": 4,
+      "freq": 0.0,
+      "intensity": null,
+      "imaginary": false,
+      "kind": "rotation"
+    },
+    {
+      "mode": 5,
+      "freq": 0.0,
+      "intensity": null,
+      "imaginary": false,
+      "kind": "rotation"
+    },
+    {
+      "mode": 6,
+      "freq": 1709.43,
+      "intensity": 79.56,
+      "imaginary": false,
+      "kind": "vibration"
+    },
+    {
+      "mode": 7,
+      "freq": 3716.48,
+      "intensity": 1.65,
+      "imaginary": false,
+      "kind": "vibration"
+    },
+    {
+      "mode": 8,
+      "freq": 3840.13,
+      "intensity": 19.85,
+      "imaginary": false,
+      "kind": "vibration"
+    }
+  ],
+  "normal_modes": [
+    {
+      "mode": 0,
+      "freq": 0.0,
+      "vectors": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "mode": 1,
+      "freq": 0.0,
+      "vectors": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "mode": 2,
+      "freq": 0.0,
+      "vectors": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "mode": 3,
+      "freq": 0.0,
+      "vectors": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "mode": 4,
+      "freq": 0.0,
+      "vectors": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "mode": 5,
+      "freq": 0.0,
+      "vectors": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "mode": 6,
+      "freq": 1709.43,
+      "vectors": [
+        [
+          0.043329,
+          0.055964,
+          0.0
+        ],
+        [
+          -0.006526,
+          -0.705302,
+          0.0
+        ],
+        [
+          -0.681193,
+          -0.182954,
+          -0.0
+        ]
+      ]
+    },
+    {
+      "mode": 7,
+      "freq": 3716.48,
+      "vectors": [
+        [
+          -0.030566,
+          -0.039272,
+          -0.0
+        ],
+        [
+          0.705982,
+          -0.046162,
+          -0.0
+        ],
+        [
+          -0.220844,
+          0.669485,
+          0.0
+        ]
+      ]
+    },
+    {
+      "mode": 8,
+      "freq": 3840.13,
+      "vectors": [
+        [
+          0.055272,
+          -0.04291,
+          0.0
+        ],
+        [
+          -0.704056,
+          -0.004044,
+          0.0
+        ],
+        [
+          -0.173227,
+          0.685117,
+          -0.0
+        ]
+      ]
+    }
+  ],
+  "raman": [],
+  "uvvis": [],
+  "ecd": [],
+  "vcd": [],
+  "fluorescence": [],
+  "xas": [],
+  "xps": [],
+  "dipole": {
+    "x": 0.502446733,
+    "y": 0.648868539,
+    "z": -0.0,
+    "magnitude_au": 0.8206601613374246,
+    "magnitude_debye": 2.085952357
+  },
+  "charges": {
+    "mulliken": [
+      {
+        "index": 0,
+        "element": "O",
+        "charge": -0.793726,
+        "decimals": 6
+      },
+      {
+        "index": 1,
+        "element": "H",
+        "charge": 0.396853,
+        "decimals": 6
+      },
+      {
+        "index": 2,
+        "element": "H",
+        "charge": 0.396873,
+        "decimals": 6
+      }
+    ],
+    "loewdin": [
+      {
+        "index": 0,
+        "element": "O",
+        "charge": -0.615697,
+        "decimals": 6
+      },
+      {
+        "index": 1,
+        "element": "H",
+        "charge": 0.307845,
+        "decimals": 6
+      },
+      {
+        "index": 2,
+        "element": "H",
+        "charge": 0.307852,
+        "decimals": 6
+      }
+    ],
+    "mbis": [],
+    "hirshfeld": []
+  },
+  "spin_population": [],
+  "bond_orders": [
+    {
+      "i": 0,
+      "j": 1,
+      "order": 0.8082
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "order": 0.8082
+    }
+  ],
+  "bond_orders_by_type": {
+    "mayer": [
+      {
+        "i": 0,
+        "j": 1,
+        "order": 0.8082
+      },
+      {
+        "i": 0,
+        "j": 2,
+        "order": 0.8082
+      }
+    ],
+    "loewdin": [],
+    "wiberg": []
+  },
+  "nbo": {
+    "charges": [],
+    "e2": []
+  },
+  "polarizability": null,
+  "magnetizability": null,
+  "epr": null,
+  "thermochemistry": [
+    {
+      "temperature_k": 298.15,
+      "pressure_atm": 1.0,
+      "electronic_energy_eh": -76.37056503,
+      "zpe_eh": 0.02110958,
+      "inner_energy_eh": -76.34662087,
+      "enthalpy_eh": -76.34567666,
+      "enthalpy_corr_eh": 0.024888369999999327,
+      "entropy_j_mol_k": 188.8553635131411,
+      "entropy_term_eh": 0.02144629,
+      "gibbs_eh": -76.36712295,
+      "gibbs_corr_eh": 0.00344208,
+      "point_group": "C2v",
+      "symmetry_number": 2
+    }
+  ],
+  "memory_mb": 25.3,
+  "memory_modules": [
+    {
+      "module": "STARTUP",
+      "mb": 9.6
+    },
+    {
+      "module": "GUESS",
+      "mb": 5.4
+    },
+    {
+      "module": "LEANSCF",
+      "mb": 4.4
+    },
+    {
+      "module": "PROPINT",
+      "mb": 5.5
+    },
+    {
+      "module": "SCFGRAD",
+      "mb": 25.2
+    },
+    {
+      "module": "STARTUP",
+      "mb": 9.6
+    },
+    {
+      "module": "GUESS",
+      "mb": 5.4
+    },
+    {
+      "module": "LEANSCF",
+      "mb": 4.5
+    },
+    {
+      "module": "PROPINT",
+      "mb": 5.5
+    },
+    {
+      "module": "SCFGRAD",
+      "mb": 25.2
+    },
+    {
+      "module": "STARTUP",
+      "mb": 9.6
+    },
+    {
+      "module": "GUESS",
+      "mb": 5.4
+    },
+    {
+      "module": "LEANSCF",
+      "mb": 4.5
+    },
+    {
+      "module": "PROPINT",
+      "mb": 5.5
+    },
+    {
+      "module": "SCFGRAD",
+      "mb": 25.2
+    },
+    {
+      "module": "STARTUP",
+      "mb": 9.6
+    },
+    {
+      "module": "GUESS",
+      "mb": 5.4
+    },
+    {
+      "module": "LEANSCF",
+      "mb": 4.5
+    },
+    {
+      "module": "PROPINT",
+      "mb": 5.5
+    },
+    {
+      "module": "SCFGRAD",
+      "mb": 25.2
+    },
+    {
+      "module": "STARTUP",
+      "mb": 9.6
+    },
+    {
+      "module": "GUESS",
+      "mb": 5.4
+    },
+    {
+      "module": "LEANSCF",
+      "mb": 4.6
+    },
+    {
+      "module": "PROPINT",
+      "mb": 6.4
+    },
+    {
+      "module": "SCFRESP",
+      "mb": 4.7
+    },
+    {
+      "module": "PROP",
+      "mb": 25.3
+    }
+  ],
+  "nprocs": 4,
+  "maxcore_mb": 2000.0,
+  "timings": [
+    {
+      "module": "Startup calculation",
+      "seconds": 5.355,
+      "percent": 12.9
+    },
+    {
+      "module": "SCF iterations",
+      "seconds": 17.978,
+      "percent": 43.4
+    },
+    {
+      "module": "Property integrals",
+      "seconds": 2.864,
+      "percent": 6.9
+    },
+    {
+      "module": "SCF Response",
+      "seconds": 6.575,
+      "percent": 15.9
+    },
+    {
+      "module": "Property calculations",
+      "seconds": 4.367,
+      "percent": 10.6
+    },
+    {
+      "module": "SCF Gradient evaluation",
+      "seconds": 4.112,
+      "percent": 9.9
+    },
+    {
+      "module": "Geometry relaxation",
+      "seconds": 0.136,
+      "percent": 0.3
+    }
+  ],
+  "detailed_timings": [
+    {
+      "module": "SCF 单步累计（共 5 次，均 2.0 s / 最长 4.0 s）",
+      "seconds": 10.0,
+      "category": "scf"
+    },
+    {
+      "module": "SCF 梯度累计（共 4 次，均 0.6 s）",
+      "seconds": 2.503,
+      "category": "opt"
+    }
+  ],
+  "total_seconds": 44.493,
+  "orbital_energies": [
+    {
+      "index": 0,
+      "occ": 2.0,
+      "energy_eh": -19.126123,
+      "energy_ev": -520.4483,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 1,
+      "occ": 2.0,
+      "energy_eh": -0.993075,
+      "energy_ev": -27.0229,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 2,
+      "occ": 2.0,
+      "energy_eh": -0.513193,
+      "energy_ev": -13.9647,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 3,
+      "occ": 2.0,
+      "energy_eh": -0.366995,
+      "energy_ev": -9.9864,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 4,
+      "occ": 2.0,
+      "energy_eh": -0.286649,
+      "energy_ev": -7.8001,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 5,
+      "occ": 0.0,
+      "energy_eh": 0.068262,
+      "energy_ev": 1.8575,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 6,
+      "occ": 0.0,
+      "energy_eh": 0.151703,
+      "energy_ev": 4.128,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 7,
+      "occ": 0.0,
+      "energy_eh": 0.776923,
+      "energy_ev": 21.1412,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 8,
+      "occ": 0.0,
+      "energy_eh": 0.864293,
+      "energy_ev": 23.5186,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 9,
+      "occ": 0.0,
+      "energy_eh": 0.895046,
+      "energy_ev": 24.3554,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 10,
+      "occ": 0.0,
+      "energy_eh": 0.937802,
+      "energy_ev": 25.5189,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 11,
+      "occ": 0.0,
+      "energy_eh": 1.070237,
+      "energy_ev": 29.1226,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 12,
+      "occ": 0.0,
+      "energy_eh": 1.386822,
+      "energy_ev": 37.7374,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 13,
+      "occ": 0.0,
+      "energy_eh": 1.734663,
+      "energy_ev": 47.2026,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 14,
+      "occ": 0.0,
+      "energy_eh": 1.750422,
+      "energy_ev": 47.6314,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 15,
+      "occ": 0.0,
+      "energy_eh": 1.784459,
+      "energy_ev": 48.5576,
+      "spin": "Alpha",
+      "spin_resolved": false
+    }
+  ],
+  "jobs": [],
+  "spin_contamination": null,
+  "solvation": null,
+  "casscf": null,
+  "nevpt2": null,
+  "uvvis_soc": [],
+  "phosphorescence": null,
+  "success": true,
+  "_sample_note": "Parsed by ChemSuite orca_parse (OrcaView MIT layer). Source: IR_h2o_freq.out"
+}

@@ -1,0 +1,10 @@
+# Runtime dependencies (Windows 10/11, Python 3.10+; tested on Python 3.12)
+pywebview>=5.0            # desktop window container (Edge WebView2 on Windows)
+Flask>=3.0                # browser fallback mode
+rdkit                     # molecule generation / molecule scanning
+numpy                     # spectrum broadening and numeric helpers
+Pillow                    # PNG rendering for batch plots / VMD BMP export
+openpyxl                  # adsorption-energy summary workbook (.xlsx)
+
+# Build only (not needed to run from source):
+# pip install pyinstaller

@@ -1,0 +1,18 @@
+# TEMPLATE (not a verified sample) - NMR shielding / chemical shifts
+# Basis: FACCTs ORCA 6.0 tutorial (Nuclear Magnetic Resonance)
+# For J-couplings replace {SHIFT} with {SHIFT, SSALL}; compute TMS separately as reference.
+! BP86 def2-TZVP TightSCF NMR
+
+%EPRNMR
+  NUCLEI = ALL H {SHIFT}
+  NUCLEI = ALL C {SHIFT}
+end
+
+* xyz 0 1
+# --- put your molecule coordinates here ---
+C      0.000000    0.000000    0.000000
+H      0.630000    0.630000    0.630000
+H     -0.630000   -0.630000    0.630000
+H     -0.630000    0.630000   -0.630000
+H      0.630000   -0.630000   -0.630000
+*

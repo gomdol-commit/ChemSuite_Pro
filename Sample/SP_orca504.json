@@ -1,0 +1,679 @@
+{
+  "schema_version": 2,
+  "source_path": "D:\\ORCA_Work\\Sample\\SP_orca504.out",
+  "source_file": "SP_orca504.out",
+  "file_kind": "orca_out",
+  "encoding": "utf-8",
+  "opt_curve": null,
+  "orca_version": "5.0.4",
+  "orca_major": "5",
+  "final_energy": -337.679662505177,
+  "n_energy_lines": 1,
+  "converged": false,
+  "terminated_normally": true,
+  "n_atoms": 3,
+  "geometry": [
+    {
+      "symbol": "Na",
+      "x": 0.0,
+      "y": 0.0,
+      "z": -5.0
+    },
+    {
+      "symbol": "Be",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    {
+      "symbol": "Na",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 5.0
+    }
+  ],
+  "charge": 2,
+  "multiplicity": 1,
+  "route": "hf 6-31G(d) tightscf",
+  "input_echo": "! hf 6-31G(d) tightscf\n\n%cis\n tda true\n nroots 5\nend\n\n*xyz 2 1\nNa  0.0  0.0 -5.0\nBe  0.0  0.0  0.0\nNa  0.0  0.0  5.0\n*\n\n",
+  "task": "tddft",
+  "is_opt": false,
+  "is_ts": false,
+  "is_irc": false,
+  "is_scan": false,
+  "is_neb": false,
+  "is_md": false,
+  "frames": [
+    {
+      "atoms": [
+        {
+          "symbol": "Na",
+          "x": 0.0,
+          "y": 0.0,
+          "z": -5.0
+        },
+        {
+          "symbol": "Be",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "symbol": "Na",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 5.0
+        }
+      ]
+    }
+  ],
+  "irc_points": [],
+  "md_steps": [],
+  "nmr": [],
+  "nmr_2d": [],
+  "frequencies": [],
+  "normal_modes": [],
+  "raman": [],
+  "uvvis": [
+    {
+      "transition": "0 -> 1",
+      "energy_ev": 4.225592222917635,
+      "energy_cm": 34081.7,
+      "wavelength_nm": 293.4,
+      "fosc": 0.440043847,
+      "dominant": "11a→12a (82.3%), 11a→14a (16.0%)"
+    },
+    {
+      "transition": "0 -> 2",
+      "energy_ev": 4.784351805656258,
+      "energy_cm": 38588.4,
+      "wavelength_nm": 259.1,
+      "fosc": 0.0,
+      "dominant": "11a→13a (93.9%)"
+    },
+    {
+      "transition": "0 -> 3",
+      "energy_ev": 5.580764298105621,
+      "energy_cm": 45011.9,
+      "wavelength_nm": 222.2,
+      "fosc": 0.677030887,
+      "dominant": "11a→20a (62.5%), 11a→16a (28.3%)"
+    },
+    {
+      "transition": "0 -> 4",
+      "energy_ev": 5.580764298105621,
+      "energy_cm": 45011.9,
+      "wavelength_nm": 222.2,
+      "fosc": 0.677030887,
+      "dominant": "11a→21a (62.5%), 11a→15a (28.3%)"
+    },
+    {
+      "transition": "0 -> 5",
+      "energy_ev": 5.763566598855577,
+      "energy_cm": 46486.3,
+      "wavelength_nm": 215.1,
+      "fosc": 0.241480228,
+      "dominant": "11a→14a (54.7%), 11a→22a (28.0%)"
+    }
+  ],
+  "ecd": [
+    {
+      "state": 1,
+      "energy_ev": 4.225592222917635,
+      "wavelength_nm": 293.4,
+      "fosc": 0.440043847,
+      "rot_strength": 0.0
+    },
+    {
+      "state": 2,
+      "energy_ev": 4.784351805656258,
+      "wavelength_nm": 259.1,
+      "fosc": 0.0,
+      "rot_strength": 0.0
+    },
+    {
+      "state": 3,
+      "energy_ev": 5.580764298105621,
+      "wavelength_nm": 222.2,
+      "fosc": 0.677030887,
+      "rot_strength": 0.0
+    },
+    {
+      "state": 4,
+      "energy_ev": 5.580764298105621,
+      "wavelength_nm": 222.2,
+      "fosc": 0.677030887,
+      "rot_strength": 0.0
+    },
+    {
+      "state": 5,
+      "energy_ev": 5.763566598855577,
+      "wavelength_nm": 215.1,
+      "fosc": 0.241480228,
+      "rot_strength": 0.0
+    }
+  ],
+  "vcd": [],
+  "fluorescence": [],
+  "xas": [],
+  "xps": [],
+  "dipole": {
+    "x": -0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "magnitude_au": 0.0,
+    "magnitude_debye": 0.0
+  },
+  "charges": {
+    "mulliken": [
+      {
+        "index": 0,
+        "element": "Na",
+        "charge": 0.961118,
+        "decimals": 6
+      },
+      {
+        "index": 1,
+        "element": "Be",
+        "charge": 0.077764,
+        "decimals": 6
+      },
+      {
+        "index": 2,
+        "element": "Na",
+        "charge": 0.961118,
+        "decimals": 6
+      }
+    ],
+    "loewdin": [
+      {
+        "index": 0,
+        "element": "Na",
+        "charge": 0.924029,
+        "decimals": 6
+      },
+      {
+        "index": 1,
+        "element": "Be",
+        "charge": 0.151943,
+        "decimals": 6
+      },
+      {
+        "index": 2,
+        "element": "Na",
+        "charge": 0.924029,
+        "decimals": 6
+      }
+    ],
+    "mbis": [],
+    "hirshfeld": []
+  },
+  "spin_population": [],
+  "bond_orders": [],
+  "bond_orders_by_type": {
+    "mayer": [],
+    "loewdin": [],
+    "wiberg": []
+  },
+  "nbo": {
+    "charges": [],
+    "e2": []
+  },
+  "polarizability": null,
+  "magnetizability": null,
+  "epr": null,
+  "thermochemistry": [],
+  "memory_mb": 227.7,
+  "memory_modules": [
+    {
+      "module": "GTOINT",
+      "mb": 7.9
+    },
+    {
+      "module": "SCF",
+      "mb": 227.7
+    },
+    {
+      "module": "CIS",
+      "mb": 44.2
+    }
+  ],
+  "nprocs": null,
+  "maxcore_mb": null,
+  "timings": [
+    {
+      "module": "GTO integral calculation",
+      "seconds": 0.095,
+      "percent": 6.8
+    },
+    {
+      "module": "SCF iterations",
+      "seconds": 0.707,
+      "percent": 50.9
+    },
+    {
+      "module": "CIS module",
+      "seconds": 0.588,
+      "percent": 42.3
+    }
+  ],
+  "detailed_timings": [
+    {
+      "module": "SCF 单步累计（共 1 次，均 0.0 s / 最长 0.0 s）",
+      "seconds": 0.0,
+      "category": "scf"
+    }
+  ],
+  "total_seconds": 1.4849999999999999,
+  "orbital_energies": [
+    {
+      "index": 0,
+      "occ": 2.0,
+      "energy_eh": -40.832292,
+      "energy_ev": -1111.1032,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 1,
+      "occ": 2.0,
+      "energy_eh": -40.832292,
+      "energy_ev": -1111.1032,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 2,
+      "occ": 2.0,
+      "energy_eh": -4.930714,
+      "energy_ev": -134.1715,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 3,
+      "occ": 2.0,
+      "energy_eh": -3.136607,
+      "energy_ev": -85.3514,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 4,
+      "occ": 2.0,
+      "energy_eh": -3.136607,
+      "energy_ev": -85.3514,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 5,
+      "occ": 2.0,
+      "energy_eh": -1.85902,
+      "energy_ev": -50.5865,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 6,
+      "occ": 2.0,
+      "energy_eh": -1.85902,
+      "energy_ev": -50.5865,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 7,
+      "occ": 2.0,
+      "energy_eh": -1.85897,
+      "energy_ev": -50.5851,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 8,
+      "occ": 2.0,
+      "energy_eh": -1.85897,
+      "energy_ev": -50.5851,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 9,
+      "occ": 2.0,
+      "energy_eh": -1.85897,
+      "energy_ev": -50.5851,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 10,
+      "occ": 2.0,
+      "energy_eh": -1.85897,
+      "energy_ev": -50.5851,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 11,
+      "occ": 2.0,
+      "energy_eh": -0.517862,
+      "energy_ev": -14.0917,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 12,
+      "occ": 0.0,
+      "energy_eh": -0.238792,
+      "energy_ev": -6.4979,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 13,
+      "occ": 0.0,
+      "energy_eh": -0.232365,
+      "energy_ev": -6.323,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 14,
+      "occ": 0.0,
+      "energy_eh": -0.176363,
+      "energy_ev": -4.7991,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 15,
+      "occ": 0.0,
+      "energy_eh": -0.165057,
+      "energy_ev": -4.4914,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 16,
+      "occ": 0.0,
+      "energy_eh": -0.165057,
+      "energy_ev": -4.4914,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 17,
+      "occ": 0.0,
+      "energy_eh": -0.160155,
+      "energy_ev": -4.358,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 18,
+      "occ": 0.0,
+      "energy_eh": -0.160155,
+      "energy_ev": -4.358,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 19,
+      "occ": 0.0,
+      "energy_eh": -0.152372,
+      "energy_ev": -4.1462,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 20,
+      "occ": 0.0,
+      "energy_eh": -0.122541,
+      "energy_ev": -3.3345,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 21,
+      "occ": 0.0,
+      "energy_eh": -0.122541,
+      "energy_ev": -3.3345,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 22,
+      "occ": 0.0,
+      "energy_eh": -0.101114,
+      "energy_ev": -2.7515,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 23,
+      "occ": 0.0,
+      "energy_eh": -0.058892,
+      "energy_ev": -1.6025,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 24,
+      "occ": 0.0,
+      "energy_eh": -0.05146,
+      "energy_ev": -1.4003,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 25,
+      "occ": 0.0,
+      "energy_eh": -0.023649,
+      "energy_ev": -0.6435,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 26,
+      "occ": 0.0,
+      "energy_eh": -0.023649,
+      "energy_ev": -0.6435,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 27,
+      "occ": 0.0,
+      "energy_eh": -0.0233,
+      "energy_ev": -0.634,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 28,
+      "occ": 0.0,
+      "energy_eh": -0.0233,
+      "energy_ev": -0.634,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 29,
+      "occ": 0.0,
+      "energy_eh": -0.023136,
+      "energy_ev": -0.6296,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 30,
+      "occ": 0.0,
+      "energy_eh": -0.019474,
+      "energy_ev": -0.5299,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 31,
+      "occ": 0.0,
+      "energy_eh": 0.173324,
+      "energy_ev": 4.7164,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 32,
+      "occ": 0.0,
+      "energy_eh": 0.176053,
+      "energy_ev": 4.7906,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 33,
+      "occ": 0.0,
+      "energy_eh": 0.185079,
+      "energy_ev": 5.0362,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 34,
+      "occ": 0.0,
+      "energy_eh": 0.185079,
+      "energy_ev": 5.0362,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 35,
+      "occ": 0.0,
+      "energy_eh": 0.187075,
+      "energy_ev": 5.0906,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 36,
+      "occ": 0.0,
+      "energy_eh": 0.187075,
+      "energy_ev": 5.0906,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 37,
+      "occ": 0.0,
+      "energy_eh": 0.187623,
+      "energy_ev": 5.1055,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 38,
+      "occ": 0.0,
+      "energy_eh": 0.187623,
+      "energy_ev": 5.1055,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 39,
+      "occ": 0.0,
+      "energy_eh": 0.187623,
+      "energy_ev": 5.1055,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 40,
+      "occ": 0.0,
+      "energy_eh": 0.187623,
+      "energy_ev": 5.1055,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 41,
+      "occ": 0.0,
+      "energy_eh": 0.261305,
+      "energy_ev": 7.1105,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 42,
+      "occ": 0.0,
+      "energy_eh": 0.261305,
+      "energy_ev": 7.1105,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 43,
+      "occ": 0.0,
+      "energy_eh": 0.308585,
+      "energy_ev": 8.397,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 44,
+      "occ": 0.0,
+      "energy_eh": 0.326883,
+      "energy_ev": 8.895,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 45,
+      "occ": 0.0,
+      "energy_eh": 0.848933,
+      "energy_ev": 23.1007,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 46,
+      "occ": 0.0,
+      "energy_eh": 0.849227,
+      "energy_ev": 23.1086,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 47,
+      "occ": 0.0,
+      "energy_eh": 0.849227,
+      "energy_ev": 23.1086,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 48,
+      "occ": 0.0,
+      "energy_eh": 0.852012,
+      "energy_ev": 23.1844,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 49,
+      "occ": 0.0,
+      "energy_eh": 0.852012,
+      "energy_ev": 23.1844,
+      "spin": "Alpha",
+      "spin_resolved": false
+    }
+  ],
+  "jobs": [],
+  "spin_contamination": null,
+  "solvation": null,
+  "casscf": null,
+  "nevpt2": null,
+  "uvvis_soc": [],
+  "phosphorescence": null,
+  "success": true,
+  "_sample_note": "Parsed by ChemSuite orca_parse (OrcaView MIT layer). Source: SP_orca504.out"
+}

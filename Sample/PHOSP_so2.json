@@ -1,0 +1,745 @@
+{
+  "schema_version": 2,
+  "source_path": "D:\\ORCA_Work\\Sample\\PHOSP_so2.out",
+  "source_file": "PHOSP_so2.out",
+  "file_kind": "orca_out",
+  "encoding": "utf-8",
+  "opt_curve": null,
+  "orca_version": "6.1.1",
+  "orca_major": "6",
+  "final_energy": -548.135648626373,
+  "n_energy_lines": 1,
+  "converged": false,
+  "terminated_normally": true,
+  "n_atoms": 3,
+  "geometry": [
+    {
+      "symbol": "S",
+      "x": 0.0,
+      "y": -1e-06,
+      "z": -0.373823
+    },
+    {
+      "symbol": "O",
+      "x": 0.0,
+      "y": 1.258273,
+      "z": 0.374548
+    },
+    {
+      "symbol": "O",
+      "x": 0.0,
+      "y": -1.258272,
+      "z": 0.374548
+    }
+  ],
+  "charge": 0,
+  "multiplicity": 1,
+  "route": "B3LYP def2-SVP TightSCF ESD(PHOSP) RI-SOMF(1X)",
+  "input_echo": "! B3LYP def2-SVP TightSCF ESD(PHOSP) RI-SOMF(1X)\n%tddft\n nroots 5\n dosoc true\n tda false\n iroot 1\nend\n%esd\n GSHessian \"so2_gs.hess\"\n TSHessian \"so2_ts.hess\"\n Dele 20726.0335\nend\n* xyzfile 0 1 so2_gs.xyz\n\n",
+  "task": "phosphorescence",
+  "is_opt": false,
+  "is_ts": false,
+  "is_irc": false,
+  "is_scan": false,
+  "is_neb": false,
+  "is_md": false,
+  "frames": [
+    {
+      "atoms": [
+        {
+          "symbol": "S",
+          "x": 0.0,
+          "y": -1e-06,
+          "z": -0.373823
+        },
+        {
+          "symbol": "O",
+          "x": 0.0,
+          "y": 1.258273,
+          "z": 0.374548
+        },
+        {
+          "symbol": "O",
+          "x": 0.0,
+          "y": -1.258272,
+          "z": 0.374548
+        }
+      ]
+    }
+  ],
+  "irc_points": [],
+  "md_steps": [],
+  "nmr": [],
+  "nmr_2d": [],
+  "frequencies": [],
+  "normal_modes": [],
+  "raman": [],
+  "uvvis": [
+    {
+      "transition": "0-1A -> 1-3A",
+      "energy_ev": 2.709407,
+      "energy_cm": 21852.8,
+      "wavelength_nm": 457.6,
+      "fosc": 0.0,
+      "dominant": "15a→16a (99.9%), 15a→16a (99.4%)"
+    },
+    {
+      "transition": "0-1A -> 2-3A",
+      "energy_ev": 3.017626,
+      "energy_cm": 24338.8,
+      "wavelength_nm": 410.9,
+      "fosc": 0.0,
+      "dominant": "14a→16a (99.9%), 13a→16a (99.6%)"
+    },
+    {
+      "transition": "0-1A -> 3-3A",
+      "energy_ev": 3.496685,
+      "energy_cm": 28202.7,
+      "wavelength_nm": 354.6,
+      "fosc": 0.0,
+      "dominant": "14a→16a (99.9%), 13a→16a (86.3%)"
+    },
+    {
+      "transition": "0-1A -> 1-1A",
+      "energy_ev": 3.783943,
+      "energy_cm": 30519.6,
+      "wavelength_nm": 327.7,
+      "fosc": 0.004503308,
+      "dominant": "15a→16a (99.9%), 15a→16a (99.4%)"
+    },
+    {
+      "transition": "0-1A -> 2-1A",
+      "energy_ev": 4.10494,
+      "energy_cm": 33108.6,
+      "wavelength_nm": 302.0,
+      "fosc": 2e-09,
+      "dominant": "14a→16a (99.9%), 13a→16a (99.6%)"
+    },
+    {
+      "transition": "0-1A -> 3-1A",
+      "energy_ev": 6.187473,
+      "energy_cm": 49905.3,
+      "wavelength_nm": 200.4,
+      "fosc": 0.058607232,
+      "dominant": "14a→16a (99.9%), 13a→16a (86.3%)"
+    },
+    {
+      "transition": "0-1A -> 4-3A",
+      "energy_ev": 6.598645,
+      "energy_cm": 53221.7,
+      "wavelength_nm": 187.9,
+      "fosc": 0.0,
+      "dominant": "11a→16a (99.3%), 10a→16a (98.2%)"
+    },
+    {
+      "transition": "0-1A -> 5-3A",
+      "energy_ev": 7.053656,
+      "energy_cm": 56891.6,
+      "wavelength_nm": 175.8,
+      "fosc": 0.0,
+      "dominant": "12a→16a (99.8%), 12a→16a (99.4%)"
+    },
+    {
+      "transition": "0-1A -> 4-1A",
+      "energy_ev": 7.969927,
+      "energy_cm": 64281.8,
+      "wavelength_nm": 155.6,
+      "fosc": 0.000937012,
+      "dominant": "11a→16a (99.3%), 10a→16a (98.2%)"
+    },
+    {
+      "transition": "0-1A -> 5-1A",
+      "energy_ev": 8.009705,
+      "energy_cm": 64602.6,
+      "wavelength_nm": 154.8,
+      "fosc": 1.7e-08,
+      "dominant": "12a→16a (99.8%), 12a→16a (99.4%)"
+    }
+  ],
+  "ecd": [
+    {
+      "state": 1,
+      "energy_ev": 2.709407,
+      "wavelength_nm": 457.6,
+      "fosc": 0.0,
+      "rot_strength": -0.0
+    },
+    {
+      "state": 2,
+      "energy_ev": 3.017626,
+      "wavelength_nm": 410.9,
+      "fosc": 0.0,
+      "rot_strength": -0.0
+    },
+    {
+      "state": 3,
+      "energy_ev": 3.496685,
+      "wavelength_nm": 354.6,
+      "fosc": 0.0,
+      "rot_strength": -0.0
+    },
+    {
+      "state": 1,
+      "energy_ev": 3.783943,
+      "wavelength_nm": 327.7,
+      "fosc": 0.0,
+      "rot_strength": -1e-05
+    },
+    {
+      "state": 2,
+      "energy_ev": 4.10494,
+      "wavelength_nm": 302.0,
+      "fosc": 0.0,
+      "rot_strength": 0.0
+    },
+    {
+      "state": 3,
+      "energy_ev": 6.187473,
+      "wavelength_nm": 200.4,
+      "fosc": 0.0,
+      "rot_strength": 0.0
+    },
+    {
+      "state": 4,
+      "energy_ev": 6.598645,
+      "wavelength_nm": 187.9,
+      "fosc": 0.0,
+      "rot_strength": -0.0
+    },
+    {
+      "state": 5,
+      "energy_ev": 7.053656,
+      "wavelength_nm": 175.8,
+      "fosc": 0.0,
+      "rot_strength": -0.0
+    },
+    {
+      "state": 4,
+      "energy_ev": 7.969927,
+      "wavelength_nm": 155.6,
+      "fosc": 0.0,
+      "rot_strength": 1e-05
+    },
+    {
+      "state": 5,
+      "energy_ev": 8.009705,
+      "wavelength_nm": 154.8,
+      "fosc": 0.0,
+      "rot_strength": -4e-05
+    }
+  ],
+  "vcd": [],
+  "fluorescence": [],
+  "xas": [],
+  "xps": [],
+  "dipole": {
+    "x": 4e-08,
+    "y": 0.000125654,
+    "z": -0.731154316,
+    "magnitude_au": 0.7311543267972619,
+    "magnitude_debye": 1.858446607
+  },
+  "charges": {
+    "mulliken": [
+      {
+        "index": 0,
+        "element": "S",
+        "charge": 0.751807,
+        "decimals": 6
+      },
+      {
+        "index": 1,
+        "element": "O",
+        "charge": -0.375875,
+        "decimals": 6
+      },
+      {
+        "index": 2,
+        "element": "O",
+        "charge": -0.375932,
+        "decimals": 6
+      }
+    ],
+    "loewdin": [
+      {
+        "index": 0,
+        "element": "S",
+        "charge": 0.806553,
+        "decimals": 6
+      },
+      {
+        "index": 1,
+        "element": "O",
+        "charge": -0.403249,
+        "decimals": 6
+      },
+      {
+        "index": 2,
+        "element": "O",
+        "charge": -0.403304,
+        "decimals": 6
+      }
+    ],
+    "mbis": [],
+    "hirshfeld": []
+  },
+  "spin_population": [],
+  "bond_orders": [
+    {
+      "i": 0,
+      "j": 1,
+      "order": 1.8093
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "order": 1.8092
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "order": 0.2428
+    }
+  ],
+  "bond_orders_by_type": {
+    "mayer": [
+      {
+        "i": 0,
+        "j": 1,
+        "order": 1.8093
+      },
+      {
+        "i": 0,
+        "j": 2,
+        "order": 1.8092
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "order": 0.2428
+      }
+    ],
+    "loewdin": [],
+    "wiberg": []
+  },
+  "nbo": {
+    "charges": [],
+    "e2": []
+  },
+  "polarizability": null,
+  "magnetizability": null,
+  "epr": null,
+  "thermochemistry": [],
+  "memory_mb": 9.9,
+  "memory_modules": [
+    {
+      "module": "STARTUP",
+      "mb": 9.9
+    },
+    {
+      "module": "GUESS",
+      "mb": 5.9
+    },
+    {
+      "module": "LEANSCF",
+      "mb": 6.1
+    },
+    {
+      "module": "PROPINT",
+      "mb": 6.0
+    },
+    {
+      "module": "CIS",
+      "mb": 8.6
+    },
+    {
+      "module": "PROP",
+      "mb": 3.8
+    }
+  ],
+  "nprocs": null,
+  "maxcore_mb": null,
+  "timings": [],
+  "detailed_timings": [
+    {
+      "module": "SCF 单步累计（共 1 次，均 2.0 s / 最长 2.0 s）",
+      "seconds": 2.0,
+      "category": "scf"
+    }
+  ],
+  "total_seconds": 28.246,
+  "orbital_energies": [
+    {
+      "index": 0,
+      "occ": 2.0,
+      "energy_eh": -89.035549,
+      "energy_ev": -2422.7805,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 1,
+      "occ": 2.0,
+      "energy_eh": -19.182819,
+      "energy_ev": -521.991,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 2,
+      "occ": 2.0,
+      "energy_eh": -19.182751,
+      "energy_ev": -521.9892,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 3,
+      "occ": 2.0,
+      "energy_eh": -8.114053,
+      "energy_ev": -220.7946,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 4,
+      "occ": 2.0,
+      "energy_eh": -6.082505,
+      "energy_ev": -165.5134,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 5,
+      "occ": 2.0,
+      "energy_eh": -6.081387,
+      "energy_ev": -165.483,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 6,
+      "occ": 2.0,
+      "energy_eh": -6.07542,
+      "energy_ev": -165.3206,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 7,
+      "occ": 2.0,
+      "energy_eh": -1.126909,
+      "energy_ev": -30.6648,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 8,
+      "occ": 2.0,
+      "energy_eh": -1.030026,
+      "energy_ev": -28.0284,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 9,
+      "occ": 2.0,
+      "energy_eh": -0.631007,
+      "energy_ev": -17.1706,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 10,
+      "occ": 2.0,
+      "energy_eh": -0.487545,
+      "energy_ev": -13.2668,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 11,
+      "occ": 2.0,
+      "energy_eh": -0.484334,
+      "energy_ev": -13.1794,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 12,
+      "occ": 2.0,
+      "energy_eh": -0.482296,
+      "energy_ev": -13.1239,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 13,
+      "occ": 2.0,
+      "energy_eh": -0.362968,
+      "energy_ev": -9.8769,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 14,
+      "occ": 2.0,
+      "energy_eh": -0.349262,
+      "energy_ev": -9.5039,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 15,
+      "occ": 2.0,
+      "energy_eh": -0.326474,
+      "energy_ev": -8.8838,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 16,
+      "occ": 0.0,
+      "energy_eh": -0.130891,
+      "energy_ev": -3.5617,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 17,
+      "occ": 0.0,
+      "energy_eh": 0.063351,
+      "energy_ev": 1.7239,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 18,
+      "occ": 0.0,
+      "energy_eh": 0.092631,
+      "energy_ev": 2.5206,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 19,
+      "occ": 0.0,
+      "energy_eh": 0.29228,
+      "energy_ev": 7.9534,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 20,
+      "occ": 0.0,
+      "energy_eh": 0.548516,
+      "energy_ev": 14.9259,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 21,
+      "occ": 0.0,
+      "energy_eh": 0.558981,
+      "energy_ev": 15.2106,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 22,
+      "occ": 0.0,
+      "energy_eh": 0.617001,
+      "energy_ev": 16.7894,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 23,
+      "occ": 0.0,
+      "energy_eh": 0.627191,
+      "energy_ev": 17.0667,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 24,
+      "occ": 0.0,
+      "energy_eh": 0.645522,
+      "energy_ev": 17.5656,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 25,
+      "occ": 0.0,
+      "energy_eh": 0.665476,
+      "energy_ev": 18.1085,
+      "spin": "Alpha",
+      "spin_resolved": false
+    },
+    {
+      "index": 26,
+      "occ": 0.0,
+      "energy_eh": 0.793947,
+      "energy_ev": 21.6044,
+      "spin": "Alpha",
+      "spin_resolved": false
+    }
+  ],
+  "jobs": [],
+  "spin_contamination": null,
+  "solvation": null,
+  "casscf": null,
+  "nevpt2": null,
+  "uvvis_soc": [
+    {
+      "transition": "0-1.0A -> 1-3.0A",
+      "energy_ev": 2.70953,
+      "energy_cm": 21853.8,
+      "wavelength_nm": 457.6,
+      "fosc": 9.7e-08
+    },
+    {
+      "transition": "0-1.0A -> 2-3.0A",
+      "energy_ev": 2.709546,
+      "energy_cm": 21854.0,
+      "wavelength_nm": 457.6,
+      "fosc": 0.0
+    },
+    {
+      "transition": "0-1.0A -> 3-3.0A",
+      "energy_ev": 2.709656,
+      "energy_cm": 21854.9,
+      "wavelength_nm": 457.6,
+      "fosc": 2e-09
+    },
+    {
+      "transition": "0-1.0A -> 4-3.0A",
+      "energy_ev": 3.017762,
+      "energy_cm": 24339.9,
+      "wavelength_nm": 410.8,
+      "fosc": 1.17e-07
+    },
+    {
+      "transition": "0-1.0A -> 5-3.0A",
+      "energy_ev": 3.017774,
+      "energy_cm": 24340.0,
+      "wavelength_nm": 410.8,
+      "fosc": 0.0
+    },
+    {
+      "transition": "0-1.0A -> 6-3.0A",
+      "energy_ev": 3.017799,
+      "energy_cm": 24340.2,
+      "wavelength_nm": 410.8,
+      "fosc": 0.0
+    },
+    {
+      "transition": "0-1.0A -> 7-3.0A",
+      "energy_ev": 3.496792,
+      "energy_cm": 28203.5,
+      "wavelength_nm": 354.6,
+      "fosc": 1.753e-06
+    },
+    {
+      "transition": "0-1.0A -> 8-3.0A",
+      "energy_ev": 3.496871,
+      "energy_cm": 28204.2,
+      "wavelength_nm": 354.6,
+      "fosc": 8.581e-06
+    },
+    {
+      "transition": "0-1.0A -> 9-3.0A",
+      "energy_ev": 3.496967,
+      "energy_cm": 28204.9,
+      "wavelength_nm": 354.5,
+      "fosc": 7.2e-08
+    },
+    {
+      "transition": "0-1.0A -> 10-1.0A",
+      "energy_ev": 3.784225,
+      "energy_cm": 30521.8,
+      "wavelength_nm": 327.6,
+      "fosc": 0.004501318
+    },
+    {
+      "transition": "0-1.0A -> 11-1.0A",
+      "energy_ev": 4.105165,
+      "energy_cm": 33110.4,
+      "wavelength_nm": 302.0,
+      "fosc": 2e-09
+    },
+    {
+      "transition": "0-1.0A -> 12-1.0A",
+      "energy_ev": 6.187699,
+      "energy_cm": 49907.2,
+      "wavelength_nm": 200.4,
+      "fosc": 0.058603705
+    },
+    {
+      "transition": "0-1.0A -> 13-3.0A",
+      "energy_ev": 6.598612,
+      "energy_cm": 53221.4,
+      "wavelength_nm": 187.9,
+      "fosc": 6.71e-07
+    },
+    {
+      "transition": "0-1.0A -> 14-3.0A",
+      "energy_ev": 6.59874,
+      "energy_cm": 53222.4,
+      "wavelength_nm": 187.9,
+      "fosc": 8.4e-08
+    },
+    {
+      "transition": "0-1.0A -> 15-3.0A",
+      "energy_ev": 6.5988,
+      "energy_cm": 53222.9,
+      "wavelength_nm": 187.9,
+      "fosc": 0.0
+    },
+    {
+      "transition": "0-1.0A -> 16-3.0A",
+      "energy_ev": 7.053923,
+      "energy_cm": 56893.7,
+      "wavelength_nm": 175.8,
+      "fosc": 8.47e-07
+    },
+    {
+      "transition": "0-1.0A -> 17-3.0A",
+      "energy_ev": 7.053939,
+      "energy_cm": 56893.9,
+      "wavelength_nm": 175.8,
+      "fosc": 5e-09
+    },
+    {
+      "transition": "0-1.0A -> 18-3.0A",
+      "energy_ev": 7.053973,
+      "energy_cm": 56894.1,
+      "wavelength_nm": 175.8,
+      "fosc": 1.2218e-05
+    },
+    {
+      "transition": "0-1.0A -> 19-1.0A",
+      "energy_ev": 7.970289,
+      "energy_cm": 64284.7,
+      "wavelength_nm": 155.6,
+      "fosc": 0.000937631
+    },
+    {
+      "transition": "0-1.0A -> 20-1.0A",
+      "energy_ev": 8.009958,
+      "energy_cm": 64604.7,
+      "wavelength_nm": 154.8,
+      "fosc": 1.7e-08
+    }
+  ],
+  "phosphorescence": {
+    "rates_s": [
+      18.26715
+    ],
+    "average_rate_s": null,
+    "peaks": []
+  },
+  "success": true,
+  "_sample_note": "Parsed by ChemSuite orca_parse (OrcaView MIT layer). Source: PHOSP_so2.out"
+}

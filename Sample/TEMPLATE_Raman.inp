@@ -1,0 +1,15 @@
+# TEMPLATE (not a verified sample) - Raman spectrum
+# Basis: ORCA official tutorial (IR and Raman Spectroscopy)
+# Replace the coordinates below with your molecule before running.
+! B3LYP def2-TZVP TightSCF Opt NumFreq
+
+%elprop
+  Polar 1
+end
+
+* xyz 0 1
+# --- put your molecule coordinates here ---
+O      0.000000    0.000000    0.000000
+H      0.957000    0.000000    0.000000
+H     -0.240000    0.927000    0.000000
+*
