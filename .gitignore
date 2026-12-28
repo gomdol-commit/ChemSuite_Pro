@@ -12,6 +12,10 @@ _test_home/
 output/
 *.log
 
+# Virtual environments
+.venv/
+_venv_app/
+
 # Local config / environment (never commit secrets)
 .env
 config.json
