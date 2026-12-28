@@ -1,5 +1,9 @@
 # ChemSuite Pro
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-lightgrey)
+![Python](https://img.shields.io/badge/python-3.12-blue)
+
 ORCA quantum-chemistry desktop workbench for Windows — batch `.inp` generation, one-click pipelines, result summary, spectrum calculation and plotting.
 
 ChemSuite Pro drives an external ORCA installation through a six-stage batch workflow (ground-state optimisation → S1 opt → SOC → T1 opt → force → frequency), with a dedicated page for every single stage plus Multiwfn / VMD / ESP / adsorption-energy tooling. It also batches nine kinds of spectrum inputs (UVVIS, ECD, NMR, FLUOR, XPS, XAS, IR, RAMAN, VCD), parses ORCA `.out` files with a layer ported from OrcaView, and plots the spectra as SVG.
@@ -51,6 +55,7 @@ ChemSuite_Pro.exe      Prebuilt Windows executable (Git LFS, ~102 MB)
 
 **Prebuilt EXE (no Python needed)** — `ChemSuite_Pro.exe` in the repo root (Git LFS, ~102 MB):
 
+- Release: [Download v1.84](https://github.com/HuiyongWang789/ChemSuite_Pro/releases/tag/v1.84) (attached `ChemSuite_Pro.exe`).
 - Web: open `ChemSuite_Pro.exe` in the GitHub file list → Download.
 - CLI: `git lfs install` then `git clone`; the exe is checked out automatically.
 
